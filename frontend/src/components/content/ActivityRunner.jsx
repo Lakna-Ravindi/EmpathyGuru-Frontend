@@ -27,6 +27,7 @@ import {
   StrategySelectionActivity,
   StructuredPromptsActivity,
 } from "./EmbeddedActivities";
+import { fitIframeToContent } from "../../utils/fitIframeToContent";
 import { Skill8HtmlActivityFrame } from "./CompassionInAction";
 import "./CompassionInAction.css";
 import "../../pages/ContentPage.css";
@@ -844,6 +845,7 @@ export default function ActivityRunner({
                 videoFormat === "html" ? (
                   <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-black">
                     <iframe
+                      ref={fitIframeToContent}
                       src={videoUrl}
                       title={title}
                       className="block w-full h-[clamp(360px,62vh,680px)] border-0"

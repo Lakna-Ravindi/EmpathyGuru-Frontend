@@ -14,6 +14,7 @@ import {
 } from "../../utils/activityPreview";
 import { MultiBucketDragDropActivity } from "./EmbeddedActivities";
 import { normalizeEmbeddedActivity } from "../../utils/embeddedActivityMeta";
+import { fitIframeToContent } from "../../utils/fitIframeToContent";
 import { ambientSoundManager } from "../../theme/ambientSoundManager";
 import { useSettingsStore } from "../../store/settingsStore";
 import "./CompassionInAction.css";
@@ -71,6 +72,9 @@ export function Skill8HtmlActivityFrame({
   useEffect(() => {
     syncIframeTheme(iframeRef.current);
   }, [theme, activityId]);
+
+  // The popup/page is the only vertical scroller; the iframe grows with its content.
+  useEffect(() => fitIframeToContent(iframeRef.current), [activityId]);
 
   const attachMediaListeners = (rootIframe) => {
     mediaCleanupRef.current();
