@@ -1,0 +1,266 @@
+.settings-page {
+  --settings-accent: var(--app-accent, #C5A46D);
+  --settings-ink: var(--app-text, #202938);
+  --settings-muted: var(--app-text-muted, #697586);
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: clamp(24px, 4vw, 48px);
+  color: var(--settings-ink);
+  font-family: var(--font-ui);
+}
+
+.settings-page,
+.settings-page * {
+  letter-spacing: normal;
+}
+
+.settings-page__header,
+.settings-card {
+  width: min(100%, 960px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.settings-page__header {
+  margin-bottom: 26px;
+}
+
+.settings-page__eyebrow {
+  margin: 0 0 6px;
+  color: var(--settings-accent);
+  font-size: var(--text-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.settings-page__header h1 {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: var(--text-page-title);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.settings-page__header > p:last-child {
+  color: var(--settings-muted);
+  font-size: var(--text-subtitle);
+}
+
+.settings-card {
+  box-sizing: border-box;
+  margin-bottom: 20px;
+  padding: 24px;
+  border: 1px solid var(--app-border, rgba(148, 163, 184, 0.28));
+  border-radius: 20px;
+  background: var(--app-surface-card, rgba(255, 255, 255, 0.94));
+  box-shadow: 0 8px 30px rgba(31, 41, 55, 0.05);
+  color: var(--settings-ink);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.settings-card__heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.settings-card__icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--settings-accent);
+  border-radius: 12px;
+  background: var(--app-accent-subtle);
+}
+
+.settings-card__heading h2 {
+  margin: 0 0 4px;
+  color: inherit;
+  font-size: var(--text-section-title);
+  font-weight: 700;
+}
+
+.settings-card__heading p {
+  color: var(--settings-muted);
+  font-size: var(--text-body);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Theme Selection Visual Card Gallery (10 Predefined Themes)
+   ========================================================================== */
+.settings-theme-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .settings-theme-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+.settings-theme-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 2px solid var(--app-border, rgba(229, 231, 235, 0.8));
+  border-radius: 16px;
+  background: var(--app-surface, #ffffff);
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.settings-theme-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+  border-color: color-mix(in srgb, var(--settings-accent) 60%, transparent);
+}
+
+.settings-theme-card.is-selected {
+  border-color: var(--settings-accent);
+  box-shadow: 0 0 0 3px var(--app-accent-subtle), 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.settings-theme-card__preview {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: #2b303c;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.settings-theme-card__preview--default {
+  background: linear-gradient(135deg, #1a237e 0%, #4f46e5 50%, #f6f2ec 100%);
+}
+
+.settings-theme-card__preview-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+}
+
+.settings-theme-card__badge {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--settings-accent);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.settings-theme-card__body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: inherit;
+}
+
+.settings-theme-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-theme-card__swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8), 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.settings-theme-card__name {
+  margin: 0;
+  font-size: var(--text-card-title);
+  font-weight: 700;
+  color: var(--settings-ink);
+  line-height: 1.25;
+}
+
+.settings-theme-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--settings-muted);
+}
+
+.settings-theme-card__sound {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Choice Rows (Sound and Appearance)
+   ========================================================================== */
+.settings-choice-row,
+.settings-sound-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.settings-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1.5px solid var(--app-border, rgba(229, 231, 235, 0.8));
+  border-radius: 12px;
+  background: var(--app-surface, #ffffff);
+  color: var(--settings-ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.settings-choice:hover {
+  background: var(--app-surface-soft);
+  border-color: color-mix(in srgb, var(--settings-accent) 50%, transparent);
+}
+
+.settings-choice.is-selected {
+  border-color: var(--settings-accent);
+  background: var(--app-accent-subtle);
+  color: var(--settings-ink);
+  box-shadow: 0 0 0 2px var(--app-accent-subtle);
+}
+
+.settings-choice__check {
+  margin-left: 6px;
+  color: var(--settings-accent);
+}

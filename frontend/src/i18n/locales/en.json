@@ -1,0 +1,939 @@
+{
+  "language": {
+    "selectorLabel": "Select language",
+    "title": "Language",
+    "subtitle": "Choose your preferred interface language. Learning content and activities remain in English.",
+    "english": "English",
+    "sinhala": "සිංහල (Sinhala)",
+    "tamil": "தமிழ் (Tamil)"
+  },
+  "common": {
+    "appName": "EmpathyGuru",
+    "appFullTitle": "Empathy for Learning",
+    "welcomeComma": "Welcome,",
+    "guest": "Guest",
+    "there": "there",
+    "loading": "Loading",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "close": "Close",
+    "done": "Done",
+    "continue": "Continue",
+    "retry": "Try Again",
+    "refresh": "Refresh",
+    "copy": "Copy",
+    "copied": "Copied",
+    "or": "OR",
+    "terms": "Terms",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "and": "and",
+    "yes": "Yes",
+    "no": "No",
+    "completed": "Completed",
+    "inProgress": "In Progress",
+    "notStarted": "Not Started",
+    "exploring": "Exploring",
+    "developing": "Developing",
+    "notAvailable": "Not available",
+    "percentComplete": "{{percent}}% Complete",
+    "percentCompleteLower": "{{percent}}% complete"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "empathyChat": "Empathy Chat",
+    "skillProgress": "Skill Progress",
+    "chatHistory": "Chat History",
+    "support": "Support",
+    "settings": "Settings",
+    "openNavigation": "Open navigation",
+    "closeNavigation": "Close navigation",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar"
+  },
+  "topbar": {
+    "content": "Content",
+    "skillsContent": "Skills Content",
+    "skillsAvailable": "{{count}} skills available",
+    "readMore": "Read more",
+    "unmuteAmbient": "Unmute ambient sound ({{sound}})",
+    "muteAmbient": "Mute ambient sound ({{sound}})",
+    "editProfile": "Edit profile",
+    "logout": "Logout"
+  },
+  "profile": {
+    "title": "Edit profile",
+    "subtitle": "Update your account details. Profile photo is stored locally on this device.",
+    "closeLabel": "Close edit profile",
+    "changePhoto": "Change photo",
+    "photoHint": "Local-only on this device (images up to 1 MB)",
+    "chooseImageAria": "Choose profile image",
+    "username": "Username",
+    "usernameReadonly": "Username cannot be changed.",
+    "name": "Name",
+    "namePlaceholder": "Your display name",
+    "email": "Email",
+    "gender": "Gender",
+    "ageGroup": "Age group",
+    "selectAgeGroup": "Select age group",
+    "saveProfile": "Save profile",
+    "savedSuccess": "Profile updated.",
+    "errInvalidImage": "Choose an image file.",
+    "errImageTooLarge": "Choose an image smaller than 1 MB.",
+    "errImageRead": "The image could not be read. Please try another file.",
+    "errInvalidEmail": "Please provide a valid email address.",
+    "errSaveFailed": "Could not save profile changes.",
+    "genders": {
+      "Female": "Female",
+      "Male": "Male",
+      "Prefer not to say": "Prefer not to say"
+    },
+    "ageGroups": {
+      "Below 16 years": "Below 16 years",
+      "16-18 years": "16-18 years",
+      "19-21 years": "19-21 years",
+      "22-25 years": "22-25 years",
+      "26+ years": "26+ years"
+    }
+  },
+  "landing": {
+    "nav": {
+      "about": "About",
+      "skills": "Content",
+      "how": "How it works",
+      "team": "Our Team"
+    },
+    "toggleMenu": "Toggle menu",
+    "login": "Log in",
+    "signup": "Sign up",
+    "heroTitle": "Understand your feelings. Understand others.",
+    "heroSubtitle": "EmpathyGuru is a learning platform where you build empathy skills and practise staying calm and in control of difficult emotions, one small step at a time.",
+    "heroImageAlt": "Your friendly learning guide.",
+    "aboutTitle": "A place to practise the skills that make hard moments easier",
+    "aboutSubtitle": "Empathy is something you can learn and strengthen with practice. This platform guides you through it using conversation, short lessons and quizzes.",
+    "aboutCards": [
+      {
+        "title": "Talk it through",
+        "desc": "Chat with an AI guide that explains each skill and helps you apply it to real situations from your own life."
+      },
+      {
+        "title": "Learn by doing",
+        "desc": "Short lessons and quizzes turn ideas into habits you can use when you are stressed, angry or overwhelmed."
+      },
+      {
+        "title": "See your progress",
+        "desc": "Your dashboard shows how you are developing across all eight skills, so you know what to work on next."
+      }
+    ],
+    "aboutProjectTitle": "About the project",
+    "aboutProjectP1": "EmpathyGuru is a research project that teaches the eight empathy skills of the UNESCO SEEK framework through an AI chatbot, short lessons and quizzes. It was created to explore whether guided, conversational practice can help learners understand their own emotions and respond to other people with more care.",
+    "aboutProjectP2": "The sign-up check-in and quizzes are used for research purposes, and your individual results are not shown back to you in the app.",
+    "disclaimer": "EmpathyGuru is a learning tool, not therapy or a replacement for a counsellor. If the check-in suggests you would be better supported by a person, we will point you to one first.",
+    "skillsTitle": "Eight skills, one step at a time",
+    "skillsSubtitle": "The course follows the UNESCO SEEK framework. Pick a skill to see what it is and try a one-minute exercise.",
+    "tryThisNow": "Try this now",
+    "nextSkill": "Next skill",
+    "learnThisSkill": "Learn this skill",
+    "howTitle": "How it works",
+    "steps": [
+      {
+        "title": "Create your account",
+        "text": "Sign up with a username and email. It takes about a minute."
+      },
+      {
+        "title": "Complete a short check-in",
+        "text": "A few questions about how you are doing, plus a quick empathy quiz, so we can start from where you are."
+      },
+      {
+        "title": "Learn with the chatbot",
+        "text": "Talk through each skill with a friendly guide, read the lessons, and take quizzes at your own pace."
+      },
+      {
+        "title": "Watch yourself grow",
+        "text": "See your progress across all eight skills on your dashboard."
+      }
+    ],
+    "teamTitle": "Our Team",
+    "acknowledgementsTitle": "Acknowledgements",
+    "acknowledgementsP1": "We sincerely thank the UNESCO New Delhi Office for its financial support and the UNESCO Mahatma Gandhi Institute of Education for Peace and Sustainable Development (MGIEP) for sharing PDF-based learning materials from their SEEK Course, which served as valuable resources in the development of this chat-based learning platform.",
+    "acknowledgementsP2": "We also extend our heartfelt appreciation to all project contributors, including resource persons, developers, researchers, and administrators, whose dedication, collaboration, and valuable contributions have made EmpathyGuru possible.",
+    "ctaTitle": "Ready to begin?",
+    "ctaSubtitle": "Create an account, or log in to pick up where you left off.",
+    "footerCopyright": "© {{year}} EmpathyGuru"
+  },
+  "auth": {
+    "login": {
+      "subtitle": "Develop your emotional intelligence skills",
+      "welcomeBack": "Welcome Back!",
+      "signInPrompt": "Sign in to continue your journey",
+      "usernameLabel": "User Name",
+      "usernamePlaceholder": "Enter your username",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot Password?",
+      "signIn": "Sign In",
+      "signingIn": "Signing In...",
+      "noAccount": "Don't have an account?",
+      "createNewAccount": "Create New Account",
+      "legalPrefix": "By logging in, you agree to our",
+      "errUsernameRequired": "Username is required",
+      "errUsernameLength": "Username must be at least 3 characters",
+      "errPasswordRequired": "Password is required",
+      "errPasswordLength": "Password must be at least 8 characters"
+    },
+    "register": {
+      "title": "Create Your Account",
+      "subtitle": "Join EmpathyGuru today",
+      "usernameLabel": "Username",
+      "usernamePlaceholder": "e.g. jane_doe22",
+      "usernameHint": "This is what you'll use to log in.",
+      "usernameChecking": "Checking availability...",
+      "usernameAvailable": "Username is available",
+      "usernameTaken": "Username is already taken",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "e.g. MyPass123!",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter password",
+      "genderLabel": "Gender",
+      "agreePrefix": "I agree to the",
+      "checking": "Checking...",
+      "createAccount": "Create Account",
+      "alreadyHaveAccount": "Already have an account?",
+      "backToLogin": "Back to Login",
+      "errUsernamePattern": "3-30 characters: lowercase letters, numbers, underscores only",
+      "errEmailRequired": "Email is required",
+      "errEmailInvalid": "Enter a valid email address",
+      "errPasswordRequired": "Password is required",
+      "errPasswordMin": "At least 8 characters",
+      "errPasswordMax": "At most 64 characters",
+      "errPasswordLower": "Must include a lowercase letter",
+      "errPasswordUpper": "Must include an uppercase letter",
+      "errPasswordNumber": "Must include a number",
+      "errPasswordSymbol": "Must include a symbol (e.g. !@#$%^&*)",
+      "errPasswordMatch": "Passwords do not match",
+      "errTerms": "You must agree to the terms"
+    }
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "subtitle": "How EmpathyGuru handles and protects your information",
+      "points": [
+        {
+          "heading": "Account Details",
+          "body": "We collect only your username, email address, and optional gender to create your EmpathyGuru student account and assign a student ID."
+        },
+        {
+          "heading": "Pre-Registration Wellbeing Screening",
+          "body": "Before creating an account, you complete a short wellbeing screening. If the screening shows you need counsellor support, registration stops and none of your details are saved."
+        },
+        {
+          "heading": "Empathy Learning & Assessments",
+          "body": "Your pre-skill and post-skill assessments, quiz attempts, activity reflections, and progress across the 8 empathy skills are stored to guide your learning journey."
+        },
+        {
+          "heading": "AI Tutor & Chat History",
+          "body": "Your conversations with the EmpathyGuru AI tutor are stored securely so you can review past chats and continue where you left off."
+        },
+        {
+          "heading": "Safety Monitoring & Support",
+          "body": "If our safety system detects signs of severe distress in chat, an authorised administrator or counsellor may review the safety case to support your wellbeing and restore access after a check-in."
+        },
+        {
+          "heading": "Device Preferences & Data Protection",
+          "body": "Your language, theme, ambient sound preferences, and optional profile photo stay locally on your device. We never sell your personal data or share it for marketing."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "subtitle": "Guidelines for using EmpathyGuru",
+      "points": [
+        {
+          "heading": "Educational & Research Platform",
+          "body": "EmpathyGuru (Empathy for Learning) is an AI-assisted educational platform for practising 8 core empathy and emotional regulation skills. It is not a medical, diagnostic, or professional counselling service."
+        },
+        {
+          "heading": "Screening & Registration Requirement",
+          "body": "New student accounts require completing the initial wellbeing screening and pre-skill assessment. Students needing immediate care are directed to professional counsellors instead of registering."
+        },
+        {
+          "heading": "Account Security",
+          "body": "Choose a unique username, provide accurate details, and keep your password private. You are responsible for activity under your account."
+        },
+        {
+          "heading": "Safety Pause & Access Restoration",
+          "body": "To protect student wellbeing, severe distress signals in chat may trigger a temporary 24-hour safety pause, display counsellor contact details, and require a follow-up screening and administrator approval before access is restored."
+        },
+        {
+          "heading": "Responsible & Respectful Use",
+          "body": "Use EmpathyGuru honestly for learning and self-reflection. Do not submit harmful content, misuse the AI tutor, or attempt to bypass safety checks or assessments."
+        },
+        {
+          "heading": "AI Limitations & Updates",
+          "body": "AI tutor responses are generated to support learning and may occasionally be imperfect. Platform lessons, features, and these terms may be updated as the system improves."
+        }
+      ]
+    }
+  },
+  "dashboard": {
+    "student": {
+      "greeting": "Hi, {{username}} 👋",
+      "subtitle": "Let's keep building your empathy skills today.",
+      "overallProgress": "Overall progress",
+      "chatbotBadge": "Chatbot",
+      "talkTitle": "Talk to EmpathyGuru",
+      "talkDesc": "Ask a question, explore a feeling, or continue where you left off.",
+      "startChatting": "Start chatting",
+      "learnBadge": "Learn",
+      "exploreTitle": "Explore the 8 Skills",
+      "exploreDesc": "Browse each empathy skill, track objectives, and pick up where you paused.",
+      "viewContent": "View content",
+      "skillsCompleted": "Skills completed",
+      "inProgress": "In progress",
+      "notStarted": "Not started",
+      "progressBySkill": "Progress by skill",
+      "skillStatus": "Skill status",
+      "loadError": "Unable to load your live progress right now."
+    },
+    "admin": {
+      "eyebrow": "Safety & Support Administration",
+      "welcome": "Welcome back, {{username}}",
+      "subtitle": "Review safety restrictions, screening outcomes, and authorise access restoration.",
+      "showResolved": "Show resolved cases",
+      "contactsMissingTitle": "Counsellor contacts not configured:",
+      "contactsMissingBody": "Set COUNSELLOR_CONTACTS_JSON on the backend so students see approved counsellor contact details during safety responses.",
+      "loadingCases": "Loading safety cases...",
+      "emptyCases": "No active safety restrictions or pending reviews right now.",
+      "loadError": "Unable to load safety cases.",
+      "resolveError": "Could not authorise resolution.",
+      "resolveSuccess": "Authorised resolution recorded for {{studentId}}.",
+      "activeRedFlags": "Active red-flag count:",
+      "screeningCompleted": "Screening completed:",
+      "tierLabel": "(Tier: {{tier}})",
+      "status24h": "24h Restriction Active",
+      "statusScreening": "Screening Required",
+      "statusPending": "Pending Authorisation",
+      "statusApproved": "Authorised & Resolved",
+      "statusMonitoring": "Monitoring",
+      "restrictionStarted": "Restriction Started",
+      "restrictionExpires": "Restriction Expires",
+      "resolvedAt": "Resolved At",
+      "incidentSummary": "Incident Risk Summary",
+      "screeningOutcomes": "Post-Restriction Screening Outcomes",
+      "auditHistory": "Safety Audit History ({{count}})",
+      "notesPlaceholder": "Authorisation notes (e.g., counsellor check-in completed)",
+      "authorising": "Authorising...",
+      "authoriseRestore": "Authorise & Restore Access",
+      "blockerActive": "24-hour safety pause is still active.",
+      "blockerScreening": "Waiting for student to complete post-restriction screening.",
+      "blockerRed": "Latest screening outcome is high-risk (red) and cannot be auto-cleared.",
+      "blockerStatus": "Status is \"{{status}}\"."
+    }
+  },
+  "settings": {
+    "eyebrow": "Personalize your space",
+    "title": "Settings",
+    "subtitle": "Choose your language, backgrounds, colours, and sounds that match your mood.",
+    "themeTitle": "Theme Experience",
+    "themeSubtitle": "Pick a theme that helps you feel relaxed, focused, and comfortable.",
+    "activeTheme": "Active theme",
+    "primaryColor": "Primary colour: {{color}}",
+    "soundTitle": "Ambient Sound Control",
+    "activeAudio": "Active audio:",
+    "soundMuted": "Sound Muted (Click to Unmute)",
+    "soundPlaying": "Sound Playing (Click to Mute)",
+    "appearanceTitle": "Appearance",
+    "appearanceSubtitle": "Switch between light and dark mode.",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode"
+  },
+  "support": {
+    "eyebrow": "Help & Guidance",
+    "title": "Support & User Guide",
+    "subtitle": "Learn how to navigate EmpathyGuru and explore suggested questions across all 8 skills for ideas on what you can ask in Empathy Chat.",
+    "openChat": "Open Empathy Chat",
+    "tabs": {
+      "overview": "Overview",
+      "guide": "User Guide",
+      "questions": "Suggested Questions"
+    },
+    "guideTitle": "How to Use EmpathyGuru",
+    "guideSubtitle": "A quick walkthrough of each section of the application.",
+    "tipsTitle": "Tips for Asking Questions in Chat",
+    "tipsSubtitle": "Get more helpful, personalized responses from EmpathyGuru.",
+    "questionsTitle": "Suggested Questions to Ask in Chat",
+    "questionsSubtitle": "Browse example questions organised by skill and learning objective. Copy any question to try it in Empathy Chat.",
+    "searchPlaceholder": "Search suggested questions, skills, or topics...",
+    "searchAria": "Search suggested questions",
+    "allSkills": "All 8 Skills",
+    "skillPrefix": "Skill {{number}}: {{title}}",
+    "skillBadge": "Skill {{number}}",
+    "objectivesAndQuestions": "{{objectives}} objectives · {{questions}} questions",
+    "emptySearch": "No suggested questions match \"{{query}}\". Try a different keyword or select \"All 8 Skills\".",
+    "copyQuestion": "Copy question",
+    "guideSections": {
+      "dashboard": {
+        "title": "Dashboard",
+        "summary": "Track your overall empathy learning journey at a glance.",
+        "steps": [
+          "View your overall completion percentage and a breakdown of completed, in-progress, and not-started skills.",
+          "Review the progress bar chart across all 8 empathy skills to see where to focus next.",
+          "Use the quick action cards to jump straight into Empathy Chat or browse the 8 Skills."
+        ]
+      },
+      "chat": {
+        "title": "Empathy Chat",
+        "summary": "Learn interactively by asking questions and practicing with EmpathyGuru.",
+        "steps": [
+          "Type any question about the 8 empathy skills, real-life situations, or emotional tools in your own words.",
+          "Follow guided explanations, reflections, videos, and interactive activities that open inside clean popups.",
+          "Use the suggested questions below whenever you need ideas for what to ask next."
+        ]
+      },
+      "content": {
+        "title": "Skill Progress",
+        "summary": "Explore all 8 SEEK empathy skills step by step.",
+        "steps": [
+          "Select any skill card to view its learning objectives, key concepts, reading content, videos, activities, and quizzes.",
+          "Complete each objective's learning items, interactive activities, and knowledge checks to update your progress automatically.",
+          "Use the Open in New Tab button on an activity popup whenever you want a full-screen workspace."
+        ]
+      },
+      "history": {
+        "title": "Chat History",
+        "summary": "Revisit earlier conversations and review past guidance.",
+        "steps": [
+          "Browse your previous chat sessions to review explanations, reflections, and advice you received.",
+          "Pick up where you left off without losing track of what you have already explored."
+        ]
+      },
+      "settings": {
+        "title": "Settings & Top Bar Controls",
+        "summary": "Personalize your learning environment to feel calm and focused.",
+        "steps": [
+          "Choose from visual themes and ambient soundscapes in Settings, or switch your interface language.",
+          "Use the top bar icons to quickly preview skills, mute or unmute ambient sound, switch language, or edit your profile."
+        ]
+      }
+    },
+    "tips": [
+      "Ask in plain, everyday language you do not need technical terms to get a clear answer.",
+      "Share a real study, friendship, or workplace situation to explore how a skill applies to it.",
+      "Click Copy on any suggested question below and paste it into Empathy Chat to start a guided conversation.",
+      "Ask follow-up questions like \"Can you give me a simple example?\" or \"How can I practise this today?\""
+    ]
+  },
+  "history": {
+    "kicker": "Your conversations",
+    "title": "Chat History",
+    "subtitle": "Pick up where your learning conversations left off.",
+    "countSingle": "{{count}} conversation",
+    "countPlural": "{{count}} conversations",
+    "loading": "Loading saved conversations",
+    "empty": "No saved conversations yet.",
+    "loadError": "Unable to load chat history.",
+    "newChat": "New Chat",
+    "untitled": "Untitled conversation",
+    "messageSingle": "{{count}} message",
+    "messagePlural": "{{count}} messages",
+    "reopen": "Reopen",
+    "searchPlaceholder": "Search conversations...",
+    "searchLabel": "Search chat history",
+    "clearSearch": "Clear search",
+    "noSearchResults": "No conversations match \"{{query}}\".",
+    "filteredCount": "{{shown}} of {{total}}",
+    "delete": "Delete",
+    "deleteConfirmTitle": "Delete conversation?",
+    "deleteConfirmMessage": "Are you sure you want to delete \"{{title}}\"? This action cannot be undone.",
+    "cancel": "Cancel",
+    "deleting": "Deleting...",
+    "deleteError": "Unable to delete conversation.",
+    "deleteSuccess": "Conversation deleted.",
+    "earlier": "Earlier conversations",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "empathyBuddy": "Empathy Buddy",
+    "noResponse": "No response content saved."
+  },
+  "progress": {
+    "title": "Your Learning Progress",
+    "subtitle": "Track the learning items you have completed across each skill.",
+    "overallProgress": "Overall Progress",
+    "itemsCompleted": "{{completed}} of {{total}} learning items completed",
+    "loading": "Loading your learning progress",
+    "loadingDetails": "Loading detailed progress...",
+    "errorTitle": "Unable to load progress",
+    "errorGeneric": "Something went wrong.",
+    "errorSkill": "Unable to load skill progress.",
+    "progressUnavailable": "Progress unavailable",
+    "backToProgress": "Back to Progress",
+    "backTo": "Back to {{name}}",
+    "skillEyebrow": "Skill",
+    "objectiveEyebrow": "Objective",
+    "learningItemEyebrow": "Learning Item",
+    "objectivesLabel": "Objectives",
+    "learningItemsLabel": "Learning Items",
+    "completeObjective": "Complete objective",
+    "objectiveCompleted": "Objective completed",
+    "completeItemsFirst": "Complete all required learning items first.",
+    "itemPlaceholder": "This learning item will appear here when you are ready to explore it.",
+    "verificationNote": "Completion must be submitted through the activity so its evidence can be verified.",
+    "openFromSkills": "Open activity from Skills to complete"
+  },
+  "studyGuide": {
+    "eyebrow": "SEEK Learning PDF · {{pages}} Pages",
+    "title": "Student PDF Study Guide",
+    "subtitle": "Read the complete SEEK Learning curriculum broken down into clear chapters, learning objectives, examples, and guided practices—or switch to the original PDF anytime.",
+    "easyStudyView": "Easy Study View",
+    "originalPdf": "Original PDF",
+    "askAiTutor": "Ask AI Tutor",
+    "loading": "Loading SEEK Learning Study Guide...",
+    "loadError": "Could not load the PDF study guide. Please make sure the backend server is running.",
+    "chapterLabel": "Chapter {{number}}",
+    "pagesRange": "Pages {{start}}–{{end}}",
+    "pdfSection": "PDF Section",
+    "viewingPdf": "Viewing {{filename}} (Page {{page}} of {{total}})",
+    "openPdfNewTab": "Open PDF in New Tab",
+    "pdfNotFound": "The original PDF file could not be found on the server.",
+    "searchPlaceholder": "Search concepts, examples, or keywords in this chapter...",
+    "searchAria": "Search chapter content",
+    "whatYouWillLearn": "What You Will Learn in {{title}}",
+    "emptySections": "No matching sections found in this chapter. Try clearing your search or switching the filter.",
+    "pdfPage": "PDF Page {{page}}",
+    "pdfPageTitle": "Open original PDF at page {{page}}",
+    "previousChapter": "Previous Chapter",
+    "nextChapter": "Next Chapter",
+    "filters": {
+      "all": "All Sections",
+      "content": "Core Concepts",
+      "example": "Examples",
+      "practice_activity": "Practice & Activities",
+      "reflection": "Reflections"
+    }
+  },
+  "quiz": {
+    "backToContent": "Back to content",
+    "loading": "Loading quiz",
+    "unavailable": "Quiz data is unavailable.",
+    "notFound": "The requested quiz could not be found.",
+    "loadError": "Unable to load this quiz.",
+    "missingIds": "This quiz is missing a stable skill or item ID.",
+    "saveError": "Unable to save quiz progress.",
+    "scoreLabel": "Score: {{score}}% ({{correct}}/{{total}})",
+    "skillCompletedMsg": "Skill quiz passed and saved! This skill is now completed.",
+    "skillUpdatedMsg": "Skill quiz passed and saved! Your skill progress has been updated.",
+    "objectiveCompletedMsg": "{{title}} completed. Both its activity and quiz are saved.",
+    "learningObjectiveFallback": "Learning objective",
+    "nextObjectiveMsg": "Next objective: {{title}}.",
+    "noRemainingObjectives": "There are no remaining objectives in this skill.",
+    "needActivityWithTitle": "Quiz passed and saved. Complete the activity \"{{title}}\" to finish this objective.",
+    "needActivityGeneric": "Quiz passed and saved. Complete the objective's approved activity to finish this objective.",
+    "attemptSavedNeedScore": "Your attempt was saved. You need at least {{passing}}% to pass this quiz.",
+    "submitQuiz": "Submit quiz",
+    "noQuestions": "This curriculum quiz does not yet contain any questions, so it cannot be completed.",
+    "retryQuiz": "Retry quiz"
+  },
+  "assessment": {
+    "badge": "Pre-Skill Assessment",
+    "welcomeTitle": "Welcome to SEEK Empathy",
+    "welcomeSubtitle": "Before you start your journey, let's understand how you're feeling. This quick assessment helps your guide personalise support for you.",
+    "guidedBy": "Your journey is guided by",
+    "principles": {
+      "selfAwareness": {
+        "label": "Self-awareness",
+        "desc": "Understand your own emotions and how they affect you."
+      },
+      "empathy": {
+        "label": "Empathy",
+        "desc": "Connect with others through compassion and understanding."
+      },
+      "ethics": {
+        "label": "Ethics",
+        "desc": "Make decisions guided by fairness and integrity."
+      },
+      "kindness": {
+        "label": "Kindness",
+        "desc": "Respond to yourself and others with warmth and care."
+      }
+    },
+    "whatToExpect": "What to expect",
+    "expectItems": [
+      "Share how you're feeling right now — there are no wrong answers.",
+      "The chatbot will guide you through personalised coping strategies.",
+      "Your emotional level and risk level will be tracked over time.",
+      "You can revisit the assessment anytime from your profile."
+    ],
+    "startChatting": "Start Chatting with Your Guide",
+    "privacyNote": "Your responses are private and used only to personalise your experience.",
+    "chooseAnswer": "Please choose an answer",
+    "crisisHeading": "Please reach out to someone right now",
+    "crisisFooter": "If you are in immediate danger, call emergency services or go to the nearest hospital. You can also tell someone you trust to stay with you.",
+    "result": {
+      "greenTitle": "Registration complete",
+      "greenBody": "Your registration is complete and this program looks like a good fit for you. Let's start learning.",
+      "amberTitle": "Thanks for being honest with us",
+      "amberBody": "Your registration is complete. You can use this program, but we recommend talking to a counselor as well. The chatbot teaches skills and is not a replacement for professional support.",
+      "goToDashboard": "Start learning"
+    },
+    "guide": {
+      "badge": "Quick Guide",
+      "title": "How EmpathyGuru Works",
+      "stepCounter": "Step {{current}} of {{total}}",
+      "skip": "Skip",
+      "closeLabel": "Close guide",
+      "back": "Back",
+      "next": "Next",
+      "startChatting": "Start chatting",
+      "zoomHint": "Click image to enlarge",
+      "closeZoom": "Close preview",
+      "steps": {
+        "dashboard": {
+          "tag": "Dashboard",
+          "title": "Your Personal Learning Hub",
+          "description": "See your empathy journey at a glance — track overall progress, completed skills, and jump straight into learning or chatting anytime.",
+          "highlight1": "Track overall progress and completion across all 8 skills",
+          "highlight2": "Quick buttons to open Empathy Chat or browse content",
+          "highlight3": "Visual charts show where you are growing strongest",
+          "imageAlt": "EmpathyGuru Dashboard showing overall progress, quick actions, and skill charts"
+        },
+        "chat": {
+          "tag": "Empathy Chat",
+          "title": "Learn Through Guided Conversations",
+          "description": "Ask questions in your own words, share how you feel, or use voice input. EmpathyGuru walks you through concepts, activities, and quick checks step by step.",
+          "highlight1": "Switch between Short and Long response styles anytime",
+          "highlight2": "Tap the microphone icon to speak your message",
+          "highlight3": "Start a New Chat or follow interactive popups and reflections",
+          "imageAlt": "EmpathyGuru Empathy Chat showing a guided conversation with Short and Long toggles"
+        },
+        "skills": {
+          "tag": "Skill Progress",
+          "title": "Explore All 8 Empathy Skills",
+          "description": "Follow a structured learning path across 8 core empathy skills, from calming the body and mind to active compassion.",
+          "highlight1": "View every skill's objectives, lessons, and activities",
+          "highlight2": "Watch your progress bar fill as you complete items",
+          "highlight3": "Pick up right where you paused on any skill",
+          "imageAlt": "EmpathyGuru Skill Progress page listing the 8 empathy skills"
+        },
+        "history": {
+          "tag": "Chat History",
+          "title": "Revisit Past Conversations",
+          "description": "Every learning chat is saved for you. Search past topics, reopen any conversation to continue learning, or delete chats you no longer need.",
+          "highlight1": "Quickly search across your saved conversations",
+          "highlight2": "Click Reopen to continue right where you left off",
+          "highlight3": "Manage and organize your conversation history easily",
+          "imageAlt": "EmpathyGuru Chat History page showing saved conversations with search and Reopen buttons"
+        },
+        "support": {
+          "tag": "Support & Guide",
+          "title": "Help & Question Ideas Anytime",
+          "description": "Unsure what to ask or how a feature works? Visit Support & User Guide for an overview, step-by-step help, and suggested questions for every skill.",
+          "highlight1": "Review the Overview and full User Guide anytime",
+          "highlight2": "Browse Suggested Questions across all 8 skills",
+          "highlight3": "Jump straight into Empathy Chat with one click",
+          "imageAlt": "EmpathyGuru Support and User Guide page showing Overview, User Guide, and Suggested Questions tabs"
+        },
+        "settings": {
+          "tag": "Settings",
+          "title": "Make Your Space Calm & Yours",
+          "description": "Switch the interface between English, සිංහල, and தமிழ் anytime, and choose a relaxing theme with matching colours and gentle ambient sounds.",
+          "highlight1": "Choose your preferred language: English, සිංහල, or தமிழ்",
+          "highlight2": "Pick from calming visual themes and matching accents",
+          "highlight3": "Mute or unmute ambient background sound from the top bar",
+          "imageAlt": "EmpathyGuru Settings page showing language selection and theme options"
+        }
+      }
+    },
+    "screening": {
+      "title": "A few quick questions",
+      "subtitle": "Part 1 of 2 · Step {{step}} of {{total}}",
+      "back": "Back",
+      "next": "Next",
+      "continue": "Continue",
+      "cancelRegistration": "Cancel registration",
+      "intro": {
+        "heading": "Before you start learning",
+        "description": "These questions help us make sure this program is the right fit for you. This is not a diagnosis. It takes about 3 minutes.",
+        "bullet1": "Your answers are stored separately from your account details.",
+        "bullet2": "A counselor may see your results if your answers suggest you need extra support.",
+        "bullet3": "There are no right or wrong answers. Honest answers help us support you better.",
+        "consent": "I understand this is a screening and not a diagnosis, and I agree to my answers being stored and reviewed by program counselors.",
+        "consentError": "Please agree to continue"
+      },
+      "steps": {
+        "phq9": {
+          "title": "Mood",
+          "sub": "Over the past 2 weeks, how often have you experienced the following?"
+        },
+        "gad7": {
+          "title": "Worry and tension",
+          "sub": "Over the past 2 weeks, how often have you been bothered by the following?"
+        },
+        "asq": {
+          "title": "Safety",
+          "sub": "These questions are about thoughts of harming yourself. Please answer honestly."
+        },
+        "context": {
+          "title": "A little context"
+        }
+      },
+      "frequency": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "functionOptions": {
+        "0": "Not difficult",
+        "1": "Somewhat difficult",
+        "2": "Very difficult",
+        "3": "Extremely difficult"
+      },
+      "phq9": {
+        "0": "Less interest or pleasure in doing things you usually enjoy",
+        "1": "Feeling down, depressed, or hopeless",
+        "2": "Trouble falling or staying asleep, or sleeping too much",
+        "3": "Feeling tired or having less energy",
+        "4": "Poor appetite or overeating",
+        "5": "Feeling bad about yourself, or that you are a failure or have let yourself or your family down",
+        "6": "Difficulty enjoying activities that usually bring you happiness, such as reading or watching television.",
+        "7": "Moving or speaking so slowly that others noticed, or being so fidgety or restless that you move around a lot more than usual",
+        "8": "Thoughts that you would be better off dead, or of hurting yourself in some way"
+      },
+      "phq9Function": "How difficult have these problems made it to do your work, take care of things at home, or get along with people?",
+      "gad7": {
+        "0": "Feeling nervous, anxious, or on edge",
+        "1": "Not being able to stop or control worrying",
+        "2": "Worrying too much about various aspects of your life",
+        "3": "Trouble relaxing",
+        "4": "Being so restless that it's hard to sit still",
+        "5": "Becoming easily annoyed or irritable",
+        "6": "Feeling afraid, as if something awful might happen"
+      },
+      "asq": {
+        "0": "In the past few weeks, have you wished you had never been born?",
+        "1": "In the past few weeks, have you felt that you or your family would be better off if you were no longer alive?",
+        "2": "In the past week, have you been having thoughts about harming yourself?",
+        "3": "Have you ever tried to harm yourself?"
+      },
+      "asqNow": "Are you having thoughts of killing yourself right now?",
+      "context": {
+        "in_care": {
+          "text": "Are you currently seeing a counselor, therapist, or doctor for your mental health?",
+          "options": {
+            "yes": "Yes",
+            "no": "No"
+          }
+        },
+        "recent_crisis": {
+          "text": "In the past month, have you experienced a major loss, trauma, or crisis?",
+          "options": {
+            "yes": "Yes",
+            "no": "No",
+            "prefer_not": "Prefer not to say"
+          }
+        },
+        "substance_coping": {
+          "text": "Do you use alcohol or other substances to cope?",
+          "options": {
+            "never": "Never",
+            "sometimes": "Sometimes",
+            "often": "Often"
+          }
+        }
+      },
+      "support": {
+        "title": "Support is available for you",
+        "bodyTop": "Thank you for answering honestly. Based on your responses, we recognize that you may benefit from additional psychological support. Therefore, we recommend speaking with your student counsellor before proceeding with this learning programme. You don't have to go through this alone. Support is available, and reaching out is an important step. Please consider contacting one of the following support services.",
+        "bodyBottom": "This is not a diagnosis or a judgement. It's about making sure you get the right kind of support. Your answers have not been saved and no account has been created."
+      },
+      "crisisResources": {
+        "0": "National Mental Health Helpline",
+        "1": "Sumithrayo (emotional support)",
+        "2": "Emergency ambulance (Suwa Seriya)",
+        "3": "Police emergency"
+      }
+    },
+    "preSkill": {
+      "title": "Pre-skill assessment",
+      "subtitleIntro": "Part 2 of 2",
+      "subtitlePage": "Part 2 of 2 · Page {{page}} of {{total}}",
+      "pleaseNote": "Please note",
+      "note": "This assessment is only for our research purposes. Please answer on your own, using your own knowledge. There are no marks shown and no one is judging your answers.",
+      "introDescription": "There are {{count}} multiple-choice questions about empathy skills. Choose the one answer you think is best for each question. It takes about 2 minutes.",
+      "back": "Back",
+      "cancelRegistration": "Cancel registration",
+      "start": "Start",
+      "next": "Next",
+      "finish": "Finish",
+      "questions": {
+        "conf": {
+          "text": "How confident and knowledgeable are you about empathy skills, such as understanding your own feelings, caring for yourself, and showing care for others?",
+          "options": {
+            "1": "1 – Not at all confident or knowledgeable",
+            "2": "2 – Slightly confident and knowledgeable",
+            "3": "3 – Moderately confident and knowledgeable",
+            "4": "4 – Very confident and knowledgeable",
+            "5": "5 – Extremely confident and knowledgeable"
+          }
+        },
+        "q03": {
+          "text": "Which of these is an example of a grounding practice?",
+          "options": {
+            "a": "Replaying the argument over and over in your mind",
+            "b": "Pushing unpleasant thoughts away by force",
+            "c": "Planning what you will say to win the next argument",
+            "d": "Noticing five things you can see, hear or feel right now"
+          }
+        },
+        "q04": {
+          "text": "What does ethical mindfulness involve?",
+          "options": {
+            "a": "Focusing only on reaching your own goals",
+            "b": "Noticing your thoughts and actions with awareness of how they affect yourself and others",
+            "c": "Avoiding all difficult emotions",
+            "d": "Following rules without thinking about them"
+          }
+        },
+        "q09": {
+          "text": "Which is an example of recognising a body signal of emotion?",
+          "options": {
+            "a": "Noticing a tight chest and realising you may be feeling anxious",
+            "b": "Deciding that you never feel anything in your body",
+            "c": "Believing emotions only happen in the mind",
+            "d": "Ignoring a headache because you are busy"
+          }
+        },
+        "q10": {
+          "text": "You failed a test you studied hard for. Which inner response is most self-compassionate?",
+          "options": {
+            "a": "\"I'm stupid and I'll never get this.\"",
+            "b": "\"I shouldn't care about this at all.\"",
+            "c": "\"This is painful, and many people struggle sometimes. What can I learn, and what do I need right now?\"",
+            "d": "\"I'll pretend it never happened.\""
+          }
+        },
+        "q14": {
+          "text": "A new student from a different background is sitting alone. What is the most impartial response?",
+          "options": {
+            "a": "Ignore them and assume they will adjust",
+            "b": "Include them only if other popular students do",
+            "c": "Judge them by your first impression",
+            "d": "Include them as you would anyone, regardless of background"
+          }
+        },
+        "q16": {
+          "text": "How can practising gratitude help us?",
+          "options": {
+            "a": "By helping us compare ourselves with others",
+            "b": "By helping us ignore our problems",
+            "c": "By creating a duty to repay everyone who helps us",
+            "d": "By turning our attention to what is good and supportive, which can improve wellbeing and relationships"
+          }
+        },
+        "q17": {
+          "text": "A friend tells you their pet has died. Which response best shows empathic concern?",
+          "options": {
+            "a": "\"It's just a pet.\"",
+            "b": "\"At least you can get a new one.\"",
+            "c": "\"I'm so sorry. That sounds really painful. I'm here if you want to talk.\"",
+            "d": "Quickly change the subject to something cheerful"
+          }
+        },
+        "q19": {
+          "text": "Which best describes compassion?",
+          "options": {
+            "a": "Noticing suffering, wishing to relieve it, and taking helpful action where possible",
+            "b": "Feeling sorry for someone from a distance",
+            "c": "Solving other people's problems for them without asking",
+            "d": "Avoiding people who are in pain"
+          }
+        }
+      }
+    }
+  },
+  "safety": {
+    "approvedCounsellor": "Approved counsellor support",
+    "noContactsConfigured": "Approved local counsellor contacts have not been configured yet. Please use the crisis support resources below or reach out to a trusted adult or local emergency service.",
+    "restrictedTitle": "Taking a supportive pause",
+    "restrictedSubtitle": "Your wellbeing comes first — this pause is here to help you connect with real-world support.",
+    "restrictedDefaultMsg": "Because we noticed messages showing significant distress, normal chatbot access is paused for 24 hours so you can focus on real-world support.",
+    "whatHappensNext": "What happens next",
+    "restrictedNextMsg": "After 24 hours ({{date}}), you will be asked to complete a brief wellbeing check-in, followed by an authorised counsellor or admin review before chat resumes.",
+    "pendingTitle": "Wellbeing check-in received",
+    "pendingSubtitle": "Thank you for completing the check-in. An authorised reviewer will restore your access.",
+    "pendingDefaultMsg": "Your screening assessment is complete and recorded. Normal chat remains paused until an authorised counsellor or administrator reviews and approves access restoration.",
+    "checking": "Checking...",
+    "checkApproval": "Check approval status",
+    "screeningTitle": "Screening required",
+    "screeningSubtitle": "Complete this safety screening before chat access can be restored.",
+    "screeningDisclaimer": "This is not a diagnosis. Answer honestly so the system can verify whether access may be restored.",
+    "submitScreening": "Submit screening"
+  },
+  "chat": {
+    "title": "Empathy Chat",
+    "subtitle": "A supportive space to talk things through.",
+    "generalSupport": "General Empathy Support",
+    "hereToListen": "Here to listen, without judgment",
+    "newChat": "New Chat",
+    "endConversation": "End Conversation",
+    "thinking": "Thinking…",
+    "yourMessage": "Your message",
+    "placeholderGeneral": "Share what’s on your mind…",
+    "placeholderTutor": "Share your feelings or ask for guidance...",
+    "sendHint": "Press Enter to send · Shift + Enter for a new line",
+    "sendMessage": "Send message",
+    "sendingMessage": "Sending message",
+    "signInAgain": "Sign in again",
+    "conversationFinished": "This conversation has finished. Thank you for sharing your thoughts today.",
+    "startNewChat": "Start New Chat",
+    "quickActions": {
+      "watchVideo": "Watch Video",
+      "breathing": "Breathing",
+      "grounding": "Grounding"
+    },
+    "modal": {
+      "learningOpportunities": "Learning Opportunities",
+      "endConversation": "End Conversation",
+      "reviewingThemes": "Reviewing conversation themes…",
+      "findingOpportunities": "Finding relevant SEEK learning opportunities for you",
+      "recommendationsIntro": "Based on what you shared, here are learning areas from the SEEK curriculum that connect with your conversation:",
+      "noRecommendationsTitle": "No specific learning recommendations found.",
+      "noRecommendationsBody": "Thank you for taking time to reflect and talk things through today.",
+      "finishConversation": "Finish Conversation",
+      "dismiss": "Dismiss",
+      "endPrompt": "Would you like to explore SEEK learning opportunities related to what you shared today, or finish this conversation?",
+      "exploreOpportunities": "Explore Learning Opportunities"
+    },
+    "errors": {
+      "emptyMessage": "Write a message before sending.",
+      "sessionExpired": "Your session may have expired. Please sign in again to continue.",
+      "noAccess": "You don’t have access to this chat. Please check your account or contact support.",
+      "restricted": "Chatbot access is temporarily restricted.",
+      "busy": "The chat service is busy right now. Please try again shortly.",
+      "serverError": "I’m having trouble preparing a reply right now. Please try again in a moment.",
+      "networkError": "I can’t reach the chat service right now. Please check your connection and try again.",
+      "sendFailed": "I couldn’t send that message. Please try again.",
+      "recommendationsFailed": "Unable to load learning recommendations right now. Please try again.",
+      "refreshSafetyFailed": "Could not refresh safety status. Please try again.",
+      "screeningSaveFailed": "The screening could not be saved. Please try again."
+    }
+  },
+  "content": {
+    "backToSkills": "Back to Skills",
+    "askAi": "Ask AI",
+    "openChatbotAria": "Open AI chatbot",
+    "openChatbotTitle": "Ask the AI chatbot",
+    "learningSkillsAria": "Learning skills",
+    "activityPreviewTitle": "Empathy Guru Activity Preview",
+    "closeContent": "Close content",
+    "closeActivity": "Close activity",
+    "missingSkillId": "This activity is missing its skill identifier and cannot be saved from this tab.",
+    "loadActivityError": "Unable to load this activity. Please return to the learning page and try again.",
+    "missingActivityId": "No activity ID was provided for this preview.",
+    "saveProgressError": "Unable to save your progress."
+  }
+}
