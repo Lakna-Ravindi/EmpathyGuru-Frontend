@@ -6,13 +6,13 @@ import {
   History,
   Settings,
   LifeBuoy,
-  Heart,
   ChevronLeft,
   ChevronRight,
   LayoutDashboardIcon,
 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import landing from "../../assets/images/landing.webp";
 import { useSettingsStore } from "../../store/settingsStore";
 import { getThemeConfig } from "../../theme/themeConfig";
 
@@ -78,7 +78,7 @@ export default function Sidebar() {
         {/* Logo Empathy Guru */}
         <div className="app-sidebar__logo-container flex items-center gap-3 px-4 py-5 border-b border-white/10">
           <div className="app-sidebar__logo-badge flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center shadow-lg">
-            <Heart size={18} className="text-white" fill="white" />
+            <img src={landing} alt="EmpathyGuru" className="w-7 h-7 object-contain" />
           </div>
           {!collapsed && (
             <span className="app-sidebar__brand text-lg font-bold tracking-wide text-white">
