@@ -62,25 +62,64 @@ test("ContentPage renders Introduction Video section conditionally before object
   assert.ok(source.includes("introVideo.variants"), "Expected language variant selector for introduction videos");
 });
 
-test("Skill 04 resolves English, Sinhala, and Tamil introduction video variants", () => {
+test("All skills (Skill 01 to Skill 08) resolve English, Sinhala, and Tamil introduction video variants", () => {
   assert.equal(normalizeIntroVideoLanguage("en-US"), "en");
   assert.equal(normalizeIntroVideoLanguage("si-LK"), "si");
   assert.equal(normalizeIntroVideoLanguage("ta"), "ta");
 
-  const expected = {
-    en: "Skill 04/skill_4_English.mp4",
-    si: "Skill 04/skill_4_Sinhala.mp4",
-    ta: "Skill 04/skill_4_Tamil.mp4",
+  const expectedBySkill = {
+    skill_01: {
+      en: "Skill 01/skill_1_English.mp4",
+      si: "Skill 01/skill_1_Sinhala.mp4",
+      ta: "Skill 01/skill_1_Tamil.mp4",
+    },
+    skill_02: {
+      en: "Skill 02/skill_2_English.mp4",
+      si: "Skill 02/skill_2_Sinhala.mp4",
+      ta: "Skill 02/skill_2_Tamil.mp4",
+    },
+    skill_03: {
+      en: "Skill 03/skill_1_English.mp4",
+      si: "Skill 03/skill_1_Sinhala.mp4",
+      ta: "Skill 03/skill_1_Tamil.mp4",
+    },
+    skill_04: {
+      en: "Skill 04/skill_4_English.mp4",
+      si: "Skill 04/skill_4_Sinhala.mp4",
+      ta: "Skill 04/skill_4_Tamil.mp4",
+    },
+    skill_05: {
+      en: "Skill 05/skill_5_English.mp4",
+      si: "Skill 05/skill_5_Sinhala.mp4",
+      ta: "Skill 05/skill_5_Tamil.mp4",
+    },
+    skill_06: {
+      en: "Skill 06/skill_6_English.mp4",
+      si: "Skill 06/skill_6_Sinhala.mp4",
+      ta: "Skill 06/skill_6_Tamil.mp4",
+    },
+    skill_07: {
+      en: "Skill 07/skill_7_English.mp4",
+      si: "Skill 07/skill_7_Sinhala.mp4",
+      ta: "Skill 07/skill_7_Tamil.mp4",
+    },
+    skill_08: {
+      en: "Skill 08/skill_8_English.mp4",
+      si: "Skill 08/skill_8_Sinhala.mp4",
+      ta: "Skill 08/skill_8_Tamil.mp4",
+    },
   };
 
-  for (const [lang, relPath] of Object.entries(expected)) {
-    const intro = getIntroductionVideoForSkill("skill_04", lang);
-    assert.ok(intro, `Expected Skill 04 video for ${lang}`);
-    assert.equal(intro.language, lang);
-    assert.equal(intro.filename, relPath);
-    assert.equal(intro.src, encodeURI(`/Videos/Introduction Videos/${relPath}`));
-    assert.equal(intro.variants?.length, 3);
-    const fullPath = path.join(introVideosDir, relPath);
-    assert.equal(fs.existsSync(fullPath), true, `Expected video file to exist at ${fullPath}`);
+  for (const [skillId, expected] of Object.entries(expectedBySkill)) {
+    for (const [lang, relPath] of Object.entries(expected)) {
+      const intro = getIntroductionVideoForSkill(skillId, lang);
+      assert.ok(intro, `Expected ${skillId} video for ${lang}`);
+      assert.equal(intro.language, lang);
+      assert.equal(intro.filename, relPath);
+      assert.equal(intro.src, encodeURI(`/Videos/Introduction Videos/${relPath}`));
+      assert.equal(intro.variants?.length, 3);
+      const fullPath = path.join(introVideosDir, relPath);
+      assert.equal(fs.existsSync(fullPath), true, `Expected video file to exist at ${fullPath}`);
+    }
   }
 });

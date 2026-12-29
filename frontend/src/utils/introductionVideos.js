@@ -8,16 +8,31 @@ const INTRODUCTION_VIDEOS_BASE_PATH = "/Videos/Introduction Videos";
 export const SKILL_INTRODUCTION_VIDEOS = {
   skill_01: {
     filename: "Skill 1.mp4",
+    variants: {
+      en: { filename: "Skill 01/skill_1_English.mp4", label: "English" },
+      si: { filename: "Skill 01/skill_1_Sinhala.mp4", label: "සිංහල (Sinhala)" },
+      ta: { filename: "Skill 01/skill_1_Tamil.mp4", label: "தமிழ் (Tamil)" },
+    },
     title: "Introduction Video",
     description: "Watch this introduction before beginning the learning objectives.",
   },
   skill_02: {
     filename: "Skill 2.mp4",
+    variants: {
+      en: { filename: "Skill 02/skill_2_English.mp4", label: "English" },
+      si: { filename: "Skill 02/skill_2_Sinhala.mp4", label: "සිංහල (Sinhala)" },
+      ta: { filename: "Skill 02/skill_2_Tamil.mp4", label: "தமிழ் (Tamil)" },
+    },
     title: "Introduction Video",
     description: "Watch this introduction before beginning the learning objectives.",
   },
   skill_03: {
     filename: "Skill 3.mp4",
+    variants: {
+      en: { filename: "Skill 03/skill_1_English.mp4", label: "English" },
+      si: { filename: "Skill 03/skill_1_Sinhala.mp4", label: "සිංහල (Sinhala)" },
+      ta: { filename: "Skill 03/skill_1_Tamil.mp4", label: "தமிழ் (Tamil)" },
+    },
     title: "Introduction Video",
     description: "Watch this introduction before beginning the learning objectives.",
   },
@@ -33,21 +48,41 @@ export const SKILL_INTRODUCTION_VIDEOS = {
   },
   skill_05: {
     filename: "Skill 5.mp4",
+    variants: {
+      en: { filename: "Skill 05/skill_5_English.mp4", label: "English" },
+      si: { filename: "Skill 05/skill_5_Sinhala.mp4", label: "සිංහල (Sinhala)" },
+      ta: { filename: "Skill 05/skill_5_Tamil.mp4", label: "தமிழ் (Tamil)" },
+    },
     title: "Introduction Video",
     description: "Watch this introduction before beginning the learning objectives.",
   },
   skill_06: {
     filename: "Skill 6.mp4",
+    variants: {
+      en: { filename: "Skill 06/skill_6_English.mp4", label: "English" },
+      si: { filename: "Skill 06/skill_6_Sinhala.mp4", label: "සිංහල (Sinhala)" },
+      ta: { filename: "Skill 06/skill_6_Tamil.mp4", label: "தமிழ் (Tamil)" },
+    },
     title: "Introduction Video",
     description: "Watch this introduction before beginning the learning objectives.",
   },
   skill_07: {
     filename: "Skill 7.mp4",
+    variants: {
+      en: { filename: "Skill 07/skill_7_English.mp4", label: "English" },
+      si: { filename: "Skill 07/skill_7_Sinhala.mp4", label: "සිංහල (Sinhala)" },
+      ta: { filename: "Skill 07/skill_7_Tamil.mp4", label: "தமிழ் (Tamil)" },
+    },
     title: "Introduction Video",
     description: "Watch this introduction before beginning the learning objectives.",
   },
   skill_08: {
     filename: "Skill 8.mp4",
+    variants: {
+      en: { filename: "Skill 08/skill_8_English.mp4", label: "English" },
+      si: { filename: "Skill 08/skill_8_Sinhala.mp4", label: "සිංහල (Sinhala)" },
+      ta: { filename: "Skill 08/skill_8_Tamil.mp4", label: "தமிழ் (Tamil)" },
+    },
     title: "Introduction Video",
     description: "Watch this introduction before beginning the learning objectives.",
   },
