@@ -114,7 +114,9 @@ export default function LandingPage() {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const skill = SKILLS[active];
+  const translatedSkills = t("landing.skills", { returnObjects: true });
+  const skills = Array.isArray(translatedSkills) && translatedSkills.length ? translatedSkills : SKILLS;
+  const skill = skills[active] || skills[0];
   const aboutCards = t("landing.aboutCards", { returnObjects: true }) || [];
   const steps = t("landing.steps", { returnObjects: true }) || [];
  
@@ -265,8 +267,8 @@ export default function LandingPage() {
  
           <div className="mt-10 grid md:grid-cols-5 gap-6">
             <div role="tablist" aria-label="Empathy skills" className="md:col-span-2 flex flex-col gap-2">
-              {SKILLS.map((s, i) => (
-                <button key={s.name} role="tab" aria-selected={i === active} onClick={() => setActive(i)}
+              {skills.map((s, i) => (
+                <button key={i} role="tab" aria-selected={i === active} onClick={() => setActive(i)}
                   className={`text-left px-4 py-3 rounded-xl text-sm font-semibold border-2 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
                     i === active
                       ? "bg-indigo-600 text-white border-indigo-600 shadow-md"
@@ -285,7 +287,7 @@ export default function LandingPage() {
                 <p className="mt-1 text-gray-700">{skill.tryIt}</p>
               </div>
               <div className="mt-6 flex items-center justify-between">
-                <button onClick={() => setActive((active + 1) % SKILLS.length)}
+                <button onClick={() => setActive((active + 1) % skills.length)}
                   className="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
                   {t("landing.nextSkill")}
                 </button>
@@ -451,7 +453,9 @@ export default function LandingPage() {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const skill = SKILLS[active];
+  const translatedSkills = t("landing.skills", { returnObjects: true });
+  const skills = Array.isArray(translatedSkills) && translatedSkills.length ? translatedSkills : SKILLS;
+  const skill = skills[active] || skills[0];
   const aboutCards = t("landing.aboutCards", { returnObjects: true }) || [];
   const steps = t("landing.steps", { returnObjects: true }) || [];
  
