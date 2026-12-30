@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../hooks/useAuth";
 import { checkUsernameAvailability } from "../api/authApi";
+import landing from "../assets/images/landing.webp";
 import LanguageSelector from "../components/common/LanguageSelector";
 import RegistrationScreeningModal from "../components/assessment/RegistrationScreeningModal";
 import RegistrationPreSkillModal from "../components/assessment/RegistrationPreSkillModal";
@@ -224,10 +225,7 @@ export default function RegistrationPage() {
         {/* Header */}
         <div className="text-center mb-7">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-white/15 backdrop-blur-sm rounded-2xl mb-4 shadow-xl">
-            <svg className="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
-                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-            </svg>
+            <img src={landing} alt={t("common.appName")} className="w-11 h-11 object-contain" />
           </div>
           <h1 className="text-3xl font-bold text-white mb-1">{t("auth.register.title")}</h1>
           <p className="text-indigo-100">{t("auth.register.subtitle")}</p>
@@ -362,10 +360,10 @@ export default function RegistrationPage() {
             <div className={`rounded-xl p-4 border-2 transition-colors ${
               errors.agreeToTerms ? "border-red-300 bg-red-50" : "border-indigo-100 bg-indigo-50/50"
             }`}>
-              <label className="flex items-start gap-3 cursor-pointer">
+              <label className="flex items-center gap-3 cursor-pointer">
                 <input type="checkbox" name="agreeToTerms" checked={formData.agreeToTerms}
                   onChange={handleChange}
-                  className="w-5 h-5 mt-0.5 text-indigo-600 border-2 border-gray-300 rounded focus:ring-2 focus:ring-indigo-500 cursor-pointer shrink-0" />
+                  className="w-5 h-5 text-indigo-600 border-2 border-gray-300 rounded focus:ring-2 focus:ring-indigo-500 cursor-pointer shrink-0" />
                 <span className="text-sm text-gray-700 leading-relaxed">
                   {t("auth.register.agreePrefix")}{" "}
                   <button
@@ -710,10 +708,10 @@ export default function RegistrationPage() {
             <div className={`rounded-xl p-4 border-2 transition-colors ${
               errors.agreeToTerms ? "border-red-300 bg-red-50" : "border-indigo-100 bg-indigo-50/50"
             }`}>
-              <label className="flex items-start gap-3 cursor-pointer">
+              <label className="flex items-center gap-3 cursor-pointer">
                 <input type="checkbox" name="agreeToTerms" checked={formData.agreeToTerms}
                   onChange={handleChange}
-                  className="w-5 h-5 mt-0.5 text-indigo-600 border-2 border-gray-300 rounded focus:ring-2 focus:ring-indigo-500 cursor-pointer shrink-0" />
+                  className="w-5 h-5 text-indigo-600 border-2 border-gray-300 rounded focus:ring-2 focus:ring-indigo-500 cursor-pointer shrink-0" />
                 <span className="text-sm text-gray-700 leading-relaxed">
                   I agree to the{" "}
                   <a href="#" className="text-indigo-600 hover:text-indigo-800 underline font-semibold">Privacy Policy</a>

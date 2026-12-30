@@ -2,7 +2,7 @@
   "language": {
     "selectorLabel": "Select language",
     "title": "Language",
-    "subtitle": "Choose your preferred interface language. Learning content and activities remain in English.",
+    "subtitle": "Choose your preferred interface language. Some learning content, videos, and activities are available in English.",
     "english": "English",
     "sinhala": "සිංහල (Sinhala)",
     "tamil": "தமிழ் (Tamil)"
@@ -131,6 +131,48 @@
     "disclaimer": "EmpathyGuru is a learning tool, not therapy or a replacement for a counsellor. If the check-in suggests you would be better supported by a person, we will point you to one first.",
     "skillsTitle": "Eight skills, one step at a time",
     "skillsSubtitle": "The course follows the UNESCO SEEK framework. Pick a skill to see what it is and try a one-minute exercise.",
+    "skills": [
+      {
+        "name": "Calming the Body and Mind",
+        "what": "Slow your breathing and settle your nerves so you can think clearly, even when things feel heavy.",
+        "tryIt": "Breathe in for 4 counts, out for 6. Repeat five times and notice what changes."
+      },
+      {
+        "name": "Ethical Mindfulness",
+        "what": "Pause before you react, and choose actions that match what you actually value.",
+        "tryIt": "Next time you feel pulled to snap at someone, wait one breath and ask: what do I want here?"
+      },
+      {
+        "name": "Emotional Awareness",
+        "what": "Put names to your feelings and spot what sets them off, so they stop catching you off guard.",
+        "tryIt": "Right now, finish this sentence: \"I feel ___ because ___.\""
+      },
+      {
+        "name": "Self-Compassion",
+        "what": "Treat yourself with the same kindness you would offer a friend who is struggling.",
+        "tryIt": "Think of a recent mistake. Write down what you would say to a friend in the same spot."
+      },
+      {
+        "name": "Impartiality and Common Humanity",
+        "what": "Remember that everyone, including people you disagree with, wants to be happy and to avoid pain.",
+        "tryIt": "Pick someone who irritates you. Name one thing they probably want, just like you do."
+      },
+      {
+        "name": "Forgiveness and Gratitude",
+        "what": "Loosen the grip of old resentments and notice the good that is already around you.",
+        "tryIt": "Write down three small things from today you are thankful for."
+      },
+      {
+        "name": "Empathic Concern",
+        "what": "Tune in to what others feel and let it move you to care about them.",
+        "tryIt": "In your next conversation, listen without planning your reply, then reflect back what you heard."
+      },
+      {
+        "name": "Compassion",
+        "what": "Turn care into action: small, practical things that ease someone else's difficulty.",
+        "tryIt": "Do one small kind thing for someone today without being asked."
+      }
+    ],
     "tryThisNow": "Try this now",
     "nextSkill": "Next skill",
     "learnThisSkill": "Learn this skill",
