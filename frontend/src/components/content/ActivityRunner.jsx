@@ -555,13 +555,22 @@ export default function ActivityRunner({
             )}
 
             {quizResult && (
-              <div className="rounded-xl border border-gray-200 bg-gray-50 p-3.5 text-sm" role="status">
+              <div
+                className={`rounded-xl border p-3.5 text-sm ${
+                  quizResult.completed
+                    ? "border-emerald-200 bg-emerald-50/70"
+                    : quizResult.score < passingScore
+                      ? "border-red-200 bg-red-50/70"
+                      : "border-amber-200 bg-amber-50/70"
+                }`}
+                role="status"
+              >
                 <strong className="text-gray-900">
                   Score: {quizResult.score}% ({quizResult.correct}/{quizResult.total})
                 </strong>
                 {quizResult.completed ? (
                   quizResult.skillCompleted || quizResult.isSkillQuiz ? (
-                    <div className="mt-1 text-emerald-700">
+                    <div className="mt-1 text-emerald-800">
                       <p>
                         {quizResult.skillCompleted
                           ? "Skill quiz passed and saved! This skill is now completed."
@@ -569,14 +578,14 @@ export default function ActivityRunner({
                       </p>
                     </div>
                   ) : quizResult.objectiveCompleted ? (
-                    <div className="mt-1 text-emerald-700">
+                    <div className="mt-1 text-emerald-800">
                       <p>{quizResult.completedObjective?.title || "Learning objective"} completed. Both its activity and quiz are saved.</p>
                       {quizResult.nextObjective?.title ? (
                         <p className="mt-1">Next objective: {quizResult.nextObjective.title}.</p>
                       ) : null}
                     </div>
                   ) : (
-                    <p className="mt-1 text-amber-700">
+                    <p className="mt-1 text-amber-800">
                       Quiz passed and saved.{" "}
                       {missingActivity?.title
                         ? `Complete the activity "${missingActivity.title}" to finish this objective.`
@@ -584,9 +593,58 @@ export default function ActivityRunner({
                     </p>
                   )
                 ) : (
-                  <p className="mt-1 text-amber-700">
+                  <p className="mt-1 text-red-700">
                     Your attempt was saved. You need at least {passingScore}% to pass this quiz.
                   </p>
+                )}
+
+                {questions.length > 0 && (
+                  <div className="mt-3 space-y-2 border-t border-black/10 pt-3">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-gray-700">Question Review</p>
+                    {questions.map((question, qIndex) => {
+                      const userAnswer = quizAnswers[qIndex];
+                      const expectedAnswer = question?.answer ?? question?.correct_answer ?? question?.correctAnswer;
+                      const hasExpected = expectedAnswer !== undefined && expectedAnswer !== null && String(expectedAnswer).trim() !== "";
+                      const isCorrect = hasExpected
+                        && String(userAnswer ?? "").trim().toLowerCase() === String(expectedAnswer).trim().toLowerCase();
+                      return (
+                        <div
+                          key={question?.question_id || qIndex}
+                          className={`rounded-lg border p-2.5 text-xs ${
+                            !hasExpected
+                              ? "border-gray-200 bg-white/80"
+                              : isCorrect
+                                ? "border-emerald-200 bg-white/90"
+                                : "border-red-200 bg-white/90"
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="font-medium text-gray-900">{qIndex + 1}. {question?.question}</p>
+                            {hasExpected && (
+                              <span
+                                className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                  isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"
+                                }`}
+                              >
+                                {isCorrect ? "Correct" : "Incorrect"}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 text-gray-700">
+                            Your answer: <span className="font-medium">{userAnswer ?? "—"}</span>
+                          </p>
+                          {hasExpected && !isCorrect && (
+                            <p className="mt-0.5 text-emerald-800">
+                              Correct answer: <span className="font-medium">{String(expectedAnswer)}</span>
+                            </p>
+                          )}
+                          {question?.explanation && (
+                            <p className="mt-1 text-gray-600">{question.explanation}</p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
             )}
@@ -858,17 +916,44 @@ export default function ActivityRunner({
                     />
                   </div>
                 ) : (
-                  <video
-                    className="w-full max-h-[62vh] rounded-xl border border-gray-200 bg-black object-contain"
-                    controls
-                    preload="metadata"
-                    aria-label={title}
-                    onPlay={() => ambientSoundManager.suspendForVideo(videoSourceId)}
-                    onEnded={handleVideoEnded}
-                  >
-                    <source src={playableVideoUrl} type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
+                  <>
+                    <video
+                      className="w-full max-h-[62vh] rounded-xl border border-gray-200 bg-black object-contain"
+                      controls
+                      preload="metadata"
+                      aria-label={title}
+                      onPlay={() => ambientSoundManager.suspendForVideo(videoSourceId)}
+                      onEnded={handleVideoEnded}
+                    >
+                      <source src={playableVideoUrl} type="video/mp4" />
+                      {(Array.isArray(activity?.captions) ? activity.captions : Array.isArray(activity?.subtitles) ? activity.subtitles : Array.isArray(activity?.tracks) ? activity.tracks : []).map((track, tIdx) => (
+                        <track
+                          key={track?.src || tIdx}
+                          kind={track?.kind || "captions"}
+                          src={track?.src}
+                          srcLang={track?.srcLang || track?.lang || "en"}
+                          label={track?.label || "Captions"}
+                          default={Boolean(track?.default || tIdx === 0)}
+                        />
+                      ))}
+                      {(activity?.captions_url || activity?.subtitle_url || activity?.vtt_url) && (
+                        <track
+                          kind="captions"
+                          src={activity.captions_url || activity.subtitle_url || activity.vtt_url}
+                          srcLang={activity.captions_lang || "en"}
+                          label={activity.captions_label || "Captions"}
+                          default
+                        />
+                      )}
+                      Your browser does not support the video tag.
+                    </video>
+                    {typeof activity?.transcript === "string" && activity.transcript.trim() && (
+                      <details className="rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700">
+                        <summary className="cursor-pointer font-semibold text-gray-900">Video Transcript</summary>
+                        <p className="mt-2 whitespace-pre-line leading-6">{activity.transcript}</p>
+                      </details>
+                    )}
+                  </>
                 )
               ) : (
                 <div className="activity-popup-modal__tint-box rounded-xl p-4 text-sm text-gray-800 space-y-1.5">

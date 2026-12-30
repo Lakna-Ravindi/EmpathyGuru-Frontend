@@ -325,27 +325,46 @@ export default function ChatMessage({
               Checking your answer…
             </p>
           )}
-          {assessmentPresentation && assessmentPresentation.outcome !== "reflective_acknowledged" && (
-            <div
-              className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50/60 p-3"
-              data-assessment-outcome={assessmentPresentation.outcome}
-              role="status"
-              aria-live="polite"
-            >
-              <p className="text-xs font-semibold text-indigo-700">{assessmentPresentation.title}</p>
-              {assessmentPresentation.detail && (
-                <p className="mt-1 whitespace-pre-line text-sm leading-6 text-gray-700">
-                  {assessmentPresentation.detail}
-                </p>
-              )}
-              {assessmentPresentation.objectiveCompleted && (
-                <p className="mt-2 text-xs font-semibold text-emerald-700">Learning objective completed.</p>
-              )}
-              {assessmentPresentation.duplicateSubmission && (
-                <p className="mt-2 text-xs text-gray-600">This result was already recorded.</p>
-              )}
-            </div>
-          )}
+          {assessmentPresentation && assessmentPresentation.outcome !== "reflective_acknowledged" && (() => {
+            const outcomeStyles = {
+              correct: {
+                box: "border-emerald-200 bg-emerald-50/80",
+                title: "text-emerald-800",
+              },
+              incorrect: {
+                box: "border-red-200 bg-red-50/80",
+                title: "text-red-800",
+              },
+              partially_correct: {
+                box: "border-amber-200 bg-amber-50/80",
+                title: "text-amber-800",
+              },
+            }[assessmentPresentation.outcome] || {
+              box: "border-indigo-100 bg-indigo-50/60",
+              title: "text-indigo-700",
+            };
+            return (
+              <div
+                className={`mt-3 rounded-lg border p-3 ${outcomeStyles.box}`}
+                data-assessment-outcome={assessmentPresentation.outcome}
+                role="status"
+                aria-live="polite"
+              >
+                <p className={`text-xs font-semibold ${outcomeStyles.title}`}>{assessmentPresentation.title}</p>
+                {assessmentPresentation.detail && (
+                  <p className="mt-1 whitespace-pre-line text-sm leading-6 text-gray-700">
+                    {assessmentPresentation.detail}
+                  </p>
+                )}
+                {assessmentPresentation.objectiveCompleted && (
+                  <p className="mt-2 text-xs font-semibold text-emerald-700">Learning objective completed.</p>
+                )}
+                {assessmentPresentation.duplicateSubmission && (
+                  <p className="mt-2 text-xs text-gray-600">This result was already recorded.</p>
+                )}
+              </div>
+            );
+          })()}
           {assessmentStatusLabel && (
             <p className="mt-3 text-xs text-gray-600" role="status">
               {assessmentStatusLabel}

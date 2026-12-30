@@ -1,8 +1,7 @@
 // src/hooks/useAuth.js
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuthStore } from "../store/authStore";
-import useChatStore from "../store/chatStore";
+import { endSession, startSession } from "../utils/authSession";
 import {
   loginUser, registerUser, logoutUser,
   validateRegistration, completeRegistration,
@@ -21,7 +20,6 @@ const pickRegistration = ({ username, email, password, gender }) => ({
 
 export function useAuth() {
   const navigate = useNavigate();
-  const { setAuth, clearAuth } = useAuthStore();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -31,11 +29,7 @@ export function useAuth() {
     try {
       const { access_token, student } = await loginUser({ username, password });
 
-      localStorage.setItem("token", access_token);
-      setAuth(student, access_token);
-      if (student?.student_id) {
-        useChatStore.getState().setStudentId(student.student_id);
-      }
+      startSession(student, access_token);
 
       navigate("/chat");
     } catch (err) {
@@ -51,8 +45,7 @@ export function useAuth() {
     setError(null);
     try {
       const { access_token, student } = await registerUser(formData);
-      localStorage.setItem("token", access_token);
-      setAuth(student, access_token);
+      startSession(student, access_token);
       navigate("/login");
     } catch (err) {
       setError(extractErrorMessage(err));
@@ -87,16 +80,10 @@ export function useAuth() {
   };
 
   const logout = async () => {
-    try {
-      await logoutUser();
-    } catch (_) {}
-    useChatStore.getState().clearMessages();
-    clearAuth();
-    localStorage.removeItem("token");
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("auth-storage");
-    localStorage.removeItem("chat-storage");
-    navigate("/");
+    // Sign out on the server first, while the token is still available.
+    // logoutUser() never rejects, so this tab is always cleared.
+    await logoutUser();
+    endSession();
   };
 
   return {
@@ -105,64 +92,3 @@ export function useAuth() {
     loading, error, setError,
   };
 }
-/*import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuthStore } from "../store/authStore";
-import { loginUser, registerUser, logoutUser } from "../api/authApi";
-
-const extractErrorMessage = (err) => {
-  const message = err.response?.data?.error;
-  if (typeof message === "string" && message.length > 0) return message;
-  return "Something went wrong. Please try again.";
-};
-
-export function useAuth() {
-  const navigate = useNavigate();
-  const { setAuth, clearAuth } = useAuthStore();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-
-  const login = async ({ username, password }) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const { access_token, student } = await loginUser({ username, password });
-
-      localStorage.setItem("token", access_token);
-      setAuth(student, access_token);
-
-      // Backend now returns `role` on the student object (student|admin).
-      // Both roles land on the same route; DashboardPage renders
-      // different content based on the stored role.
-      navigate("/dashboard");
-    } catch (err) {
-      setError(extractErrorMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const register = async (formData) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const { access_token, student } = await registerUser(formData);
-      localStorage.setItem("token", access_token);
-      setAuth(student, access_token);
-      navigate("/login");
-    } catch (err) {
-      setError(extractErrorMessage(err));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const logout = async () => {
-    await logoutUser();
-    localStorage.removeItem("token");
-    clearAuth();
-    navigate("/login");
-  };
-
-  return { login, register, logout, loading, error, setError };
-}*/

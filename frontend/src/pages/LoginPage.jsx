@@ -1,6 +1,6 @@
 // src/pages/LoginPage.jsx
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../hooks/useAuth";
 import landing from "../assets/images/landing.webp";
@@ -18,6 +18,11 @@ export default function LoginPage() {
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
   const successMessage = location.state?.message;
+  const [searchParams] = useSearchParams();
+  const sessionNotice = {
+    expired: t("auth.login.sessionExpired"),
+    on_hold: t("auth.login.accountOnHold"),
+  }[searchParams.get("session")];
 
   const validate = () => {
     const e = {};
@@ -75,6 +80,13 @@ export default function LoginPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <p className="text-green-700 text-sm font-medium">{successMessage}</p>
+            </div>
+          )}
+
+          {/* Why the user was signed out */}
+          {sessionNotice && !error && (
+            <div role="status" className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl">
+              <p className="text-amber-800 text-sm font-medium">{sessionNotice}</p>
             </div>
           )}
 

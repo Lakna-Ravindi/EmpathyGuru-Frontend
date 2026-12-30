@@ -219,6 +219,8 @@
       "noAccount": "Don't have an account?",
       "createNewAccount": "Create New Account",
       "legalPrefix": "By logging in, you agree to our",
+      "sessionExpired": "Your session has expired. Please log in again.",
+      "accountOnHold": "Your account is on hold until you have spoken with a counselor.",
       "errUsernameRequired": "Username is required",
       "errUsernameLength": "Username must be at least 3 characters",
       "errPasswordRequired": "Password is required",

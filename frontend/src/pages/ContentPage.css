@@ -395,8 +395,27 @@
   width: min(100%, 980px);
   margin: 0 auto 16px;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   justify-content: flex-start;
   pointer-events: none;
+}
+
+.content-breadcrumb__trail {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--progress-muted);
+  background: color-mix(in srgb, var(--progress-panel) 90%, transparent);
+  border: 1px solid var(--progress-line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .content-back {
@@ -528,6 +547,13 @@
   padding: 14px 18px;
 }
 
+@media (max-width: 640px) {
+  .meta-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+  }
+}
+
 .meta-panel__stat {
   display: grid;
   gap: 4px;
@@ -633,13 +659,22 @@
 }
 
 .objective-card__status.is-complete {
-  color: var(--progress-accent-dark);
-  background: #e0e7ff;
+  color: #047857;
+  background: #d1fae5;
+  border: 1px solid #a7f3d0;
 }
 
+.objective-card__status.is-current {
+  color: var(--progress-accent-dark);
+  background: #e0e7ff;
+  border: 1px solid #c7d2fe;
+}
+
+.objective-card__status.is-upcoming,
 .objective-card__status.is-pending {
-  color: #586770;
-  background: #eef2ff;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
 }
 
 .concept-grid {

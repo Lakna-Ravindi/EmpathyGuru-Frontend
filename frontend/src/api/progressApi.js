@@ -1,19 +1,10 @@
+import { getAccessToken, handleAuthFailure } from '../utils/authSession.js';
+
 const RAW_BASE_URL = (import.meta.env?.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/+$/, '');
 const API_BASE_URL = RAW_BASE_URL.endsWith('/api') ? RAW_BASE_URL : `${RAW_BASE_URL}/api`;
 
-const getToken = () => {
-  try {
-    const rawAuthStorage = localStorage.getItem('auth-storage');
-    const authStorage = rawAuthStorage ? JSON.parse(rawAuthStorage) : null;
-    if (authStorage?.state?.token) return authStorage.state.token;
-  } catch {
-    // Ignore malformed persisted auth state.
-  }
-  return localStorage.getItem('token') || localStorage.getItem('access_token');
-};
-
 const apiRequest = async (endpoint, options = {}) => {
-  const token = getToken();
+  const token = getAccessToken();
   const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
   if (token) headers.Authorization = `Bearer ${token}`;
 
@@ -26,14 +17,7 @@ const apiRequest = async (endpoint, options = {}) => {
   }
 
   if (!response.ok) {
-    if (response.status === 401) {
-      localStorage.removeItem('auth-storage');
-      localStorage.removeItem('token');
-      localStorage.removeItem('access_token');
-      localStorage.removeItem('chat-storage');
-      window.location.assign('/login');
-      //window.location.assign('/');
-    }
+    handleAuthFailure({ status: response.status, code: data.code, requestToken: token });
     const error = new Error(data.error || data.message || `Request failed with status ${response.status}`);
     error.status = response.status;
     error.data = data;

@@ -143,7 +143,13 @@ function QuizPage() {
   return (
     <main className="quiz-page max-w-3xl mx-auto">
       <header className="quiz-page__header mb-6">
-        <Link to="/content" className="text-indigo-600">← {t("quiz.backToContent")}</Link>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
+          <Link to={skillId ? `/content?skill=${encodeURIComponent(skillId)}` : "/content"} className="text-indigo-600 hover:underline">
+            ← {t("quiz.backToContent")}
+          </Link>
+          <span aria-hidden="true" className="text-gray-400">/</span>
+          <span aria-current="page" className="text-gray-600 font-medium">{quiz.title || "Quiz"}</span>
+        </nav>
         <h1 className="text-2xl font-bold mt-4">{quiz.title || "Quiz"}</h1>
         {quiz.description || quiz.content ? <p className="mt-2 text-gray-600">{quiz.description || quiz.content}</p> : null}
       </header>
@@ -151,12 +157,21 @@ function QuizPage() {
       {error && <p className="mt-4 text-red-600" role="alert">{error}</p>}
 
       {result && (
-        <div className="quiz-result mt-6 rounded-xl border p-4" role="status">
+        <div
+          className={`quiz-result mt-6 rounded-xl border p-4 ${
+            result.completed
+              ? "border-emerald-200 bg-emerald-50/70"
+              : result.score < passingScore
+                ? "border-red-200 bg-red-50/70"
+                : "border-amber-200 bg-amber-50/70"
+          }`}
+          role="status"
+        >
           <strong>{t("quiz.scoreLabel", { score: result.score, correct: result.correct, total: result.total })}</strong>
           {result.completed
             ? result.skillCompleted || result.isSkillQuiz
               ? (
-                <div className="mt-1 text-green-700">
+                <div className="mt-1 text-emerald-800">
                   <p>
                     {result.skillCompleted
                       ? t("quiz.skillCompletedMsg")
@@ -166,7 +181,7 @@ function QuizPage() {
               )
               : result.objectiveCompleted
               ? (
-                <div className="mt-1 text-green-700">
+                <div className="mt-1 text-emerald-800">
                   <p>{t("quiz.objectiveCompletedMsg", { title: result.completedObjective?.title || t("quiz.learningObjectiveFallback") })}</p>
                   {result.nextObjective?.title
                     ? <p className="mt-1">{t("quiz.nextObjectiveMsg", { title: result.nextObjective.title })}</p>
@@ -174,15 +189,64 @@ function QuizPage() {
                 </div>
               )
               : (
-                  <p className="mt-1 text-amber-700">
+                  <p className="mt-1 text-amber-800">
                     {missingActivity?.title
                       ? t("quiz.needActivityWithTitle", { title: missingActivity.title })
                       : t("quiz.needActivityGeneric")}
                   </p>
                 )
             : result.score < passingScore
-              ? <p className="text-amber-700 mt-1">{t("quiz.attemptSavedNeedScore", { passing: passingScore })}</p>
+              ? <p className="text-red-700 mt-1">{t("quiz.attemptSavedNeedScore", { passing: passingScore })}</p>
               : null}
+
+          {questions.length > 0 && (
+            <div className="mt-4 space-y-2.5 border-t border-black/10 pt-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-700">Question Review</p>
+              {questions.map((question, index) => {
+                const userAnswer = answers[index];
+                const expectedAnswer = answerOf(question);
+                const hasExpected = expectedAnswer !== undefined && expectedAnswer !== null && String(expectedAnswer).trim() !== "";
+                const isCorrect = hasExpected
+                  && String(userAnswer ?? "").trim().toLowerCase() === String(expectedAnswer).trim().toLowerCase();
+                return (
+                  <div
+                    key={question.question_id || index}
+                    className={`rounded-lg border p-3 text-sm ${
+                      !hasExpected
+                        ? "border-gray-200 bg-white/80"
+                        : isCorrect
+                          ? "border-emerald-200 bg-white/90"
+                          : "border-red-200 bg-white/90"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-medium text-gray-900">{index + 1}. {question.question}</p>
+                      {hasExpected && (
+                        <span
+                          className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                            isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"
+                          }`}
+                        >
+                          {isCorrect ? "Correct" : "Incorrect"}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-xs text-gray-700">
+                      Your answer: <span className="font-medium">{userAnswer ?? "—"}</span>
+                    </p>
+                    {hasExpected && !isCorrect && (
+                      <p className="mt-0.5 text-xs text-emerald-800">
+                        Correct answer: <span className="font-medium">{String(expectedAnswer)}</span>
+                      </p>
+                    )}
+                    {question.explanation && (
+                      <p className="mt-1 text-xs text-gray-600">{question.explanation}</p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 

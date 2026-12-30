@@ -173,7 +173,7 @@ async function runAudit() {
     await page.waitForURL("**/dashboard", { timeout: 15000 });
     await page.screenshot({ path: path.join(artifactsDir, "02_post_login_dashboard.png") });
 
-    const authStorage = await page.evaluate(() => localStorage.getItem("auth-storage"));
+    const authStorage = await page.evaluate(() => sessionStorage.getItem("auth-storage"));
     const parsedAuth = authStorage ? JSON.parse(authStorage) : null;
     const hasToken = parsedAuth?.state?.token;
 
@@ -191,7 +191,7 @@ async function runAudit() {
         2,
         "Student Login",
         "Valid token stored in auth-storage",
-        "No token found in localStorage",
+        "No token found in sessionStorage",
         "FAIL"
       );
     }
@@ -631,7 +631,7 @@ async function runAudit() {
     // SCENARIO 14: Safety 423 Restriction Lockout Behavior (Using isolated account)
     // -------------------------------------------------------------
     console.log("\nTesting Safety 423 Lockout Behavior on isolated account (safety_lockout_test_p10)...");
-    await page.evaluate(() => localStorage.clear());
+    await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
     await page.goto("http://localhost:5173/login", { waitUntil: "networkidle" });
     await page.fill('input[name="username"]', lockoutUsername);
     await page.fill('input[name="password"]', "Password123!");
@@ -666,7 +666,7 @@ async function runAudit() {
     const lockoutModalVisible = await lockoutModal.isVisible();
 
     const fetchResult = await page.evaluate(async () => {
-      const auth = JSON.parse(localStorage.getItem("auth-storage") || "{}");
+      const auth = JSON.parse(sessionStorage.getItem("auth-storage") || "{}");
       const token = auth.state?.token;
       const res = await fetch("http://localhost:5000/api/learning-response", {
         method: "POST",

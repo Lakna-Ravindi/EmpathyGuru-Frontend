@@ -1,6 +1,6 @@
 // src/store/chatStore.js
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
  
 const generateConversationId = () => {
   const uuid = globalThis.crypto?.randomUUID?.();
@@ -104,6 +104,8 @@ const useChatStore = create(
     }),
     {
       name: "chat-storage",
+      // Per tab, like the login, so two students in two tabs never share a chat.
+      storage: createJSONStorage(() => sessionStorage),
       partialize: (state) => ({
         conversationId: state.conversationId,
         messages: state.messages,

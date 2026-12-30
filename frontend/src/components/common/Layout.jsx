@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
+import LearningReminderBubble from "./LearningReminderBubble";
 import { useSettingsStore } from "../../store/settingsStore";
 import { getThemeConfig } from "../../theme/themeConfig";
 import { ambientSoundManager } from "../../theme/ambientSoundManager";
@@ -51,6 +52,7 @@ export default function Layout() {
         >
           <Outlet />
         </main>
+        <LearningReminderBubble />
       </div>
     </div>
   );

@@ -25,7 +25,7 @@ export const HTML_ACTIVITY_SRC_BY_ID = {
   activity_06_07: "/Lumi/skill_06/activity_06_07.html",
 };
 
-const PREVIEW_STORAGE_PREFIX = "empathy_activity_preview:";
+export const PREVIEW_STORAGE_PREFIX = "empathy_activity_preview:";
 
 export function getActivityId(activity) {
   if (!activity || typeof activity !== "object") return "";
@@ -106,9 +106,9 @@ export function buildActivityPreviewUrl(activity, options = {}) {
 }
 
 export function saveActivityPreviewSnapshot(activityId, payload) {
-  if (!activityId || typeof window === "undefined" || !window.localStorage) return false;
+  if (!activityId || typeof window === "undefined" || !window.sessionStorage) return false;
   try {
-    window.localStorage.setItem(
+    window.sessionStorage.setItem(
       `${PREVIEW_STORAGE_PREFIX}${activityId}`,
       JSON.stringify({
         ...payload,
@@ -122,9 +122,9 @@ export function saveActivityPreviewSnapshot(activityId, payload) {
 }
 
 export function loadActivityPreviewSnapshot(activityId) {
-  if (!activityId || typeof window === "undefined" || !window.localStorage) return null;
+  if (!activityId || typeof window === "undefined" || !window.sessionStorage) return null;
   try {
-    const raw = window.localStorage.getItem(`${PREVIEW_STORAGE_PREFIX}${activityId}`);
+    const raw = window.sessionStorage.getItem(`${PREVIEW_STORAGE_PREFIX}${activityId}`);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     return parsed && typeof parsed === "object" ? parsed : null;
