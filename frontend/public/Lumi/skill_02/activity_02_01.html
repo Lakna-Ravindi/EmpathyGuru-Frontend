@@ -49,6 +49,184 @@ H5P.RequestQueue=((i,t)=>{function e(e){t.call(this),this.processingQueue=!1,thi
 /*!@license H5P.Question-1.5/styles/explainer.css by Joubel licensed under MIT*/.h5p-question-explanation{position:relative}.h5p-question-explanation-container{margin:0;padding:1em;background:#fafafa}.h5p-question-explanation-title{font-size:1.125em;margin-bottom:.5em}.h5p-question-explanation-list{background:#fff;border:1px solid #e0e0e0;overflow:auto;overflow-x:hidden;list-style:none;padding:0;margin:0}.h5p-question-explanation-item{padding:.5em;margin:0;line-height:1.2;display:flex}.h5p-question-explanation-item:not(:last-child){border-bottom:1px solid #e0e0e0}.h5p-question-explanation-status{display:flex;flex-shrink:0;width:8em;flex-wrap:wrap}.h5p-question-explanation-correct,.h5p-question-explanation-wrong{display:inline-flex;font-weight:700;margin-left:.5em;font-size:.9em;word-break:break-all;word-break:break-word}.h5p-question-explanation-correct{color:#265c42}.h5p-question-explanation-wrong{color:#b61c1e;text-decoration:line-through}.h5p-question-explanation-text{display:inline-flex;padding-left:1em;margin-left:.5em;border-left:1px solid #ddd}.h5p-question-explanation-list::-webkit-scrollbar{width:.4em}.h5p-question-explanation-list::-webkit-scrollbar-thumb{background-color:#e0e0e0}
 /*!@license H5P.DragQuestion-1.14/css/dragquestion.css by Joubel licensed under MIT*/.h5p-dragquestion{display:block;background:#fff}html.h5p-iframe .h5p-container.h5p-dragquestion.h5p-fullscreen,html.h5p-iframe .h5p-container.h5p-dragquestion.h5p-semi-fullscreen{overflow-y:auto;overflow-x:hidden}html.h5p-iframe .h5p-container.h5p-dragquestion.h5p-semi-fullscreen{overflow-x:auto}.h5p-question-content.h5p-dragquestion-has-no-background{border-bottom:1px solid #eee}.h5p-dragquestion>.h5p-question-content>.h5p-inner{position:relative;background-repeat:no-repeat;background-position:center top;background-size:100% 100%;margin:0 auto;overflow:hidden}.h5p-dragquestion>.h5p-question-content{margin-left:0;margin-right:0}.h5p-dragquestion .h5p-static{background:#fff;position:absolute;z-index:1}.h5p-dragquestion .h5p-static.h5p-advanced-text{padding:.25em .5em;border-radius:.25em}.h5p-dragquestion .h5p-static>h2{font-size:1.5em;line-height:1.25em;margin:0}.h5p-dragquestion .h5p-static>p{margin:0;padding:0;font-size:1em;line-height:1.25em}.h5p-dragquestion .h5p-draggable{border-radius:.25em;border:.1em solid #c6c6c6;cursor:pointer;position:absolute;text-align:center;padding:.3em .3em;line-height:1.25em;-webkit-box-shadow:0 0 .2em rgba(0,0,0,.2);-moz-box-shadow:0 0 .2em rgba(0,0,0,.2);box-shadow:0 0 .2em rgba(0,0,0,.2);background:#ddd;z-index:3;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;display:flex;flex-direction:column;justify-content:center}.h5p-dragquestion .h5p-draggable:not(.ui-state-disabled).h5p-draggable-hover:not(.h5p-correct):not(.h5p-wrong){border:.1em solid #d4bed8;background:#edd6e9}.h5p-dragquestion .h5p-draggable.h5p-dropped{color:#1a4473;border:.1em solid #a9c3d0;background:#cee0f4}.h5p-dragquestion .h5p-draggable>img{-webkit-user-drag:none;user-drag:none;pointer-events:none}.h5p-dragquestion .h5p-draggable>ul{text-align:left;margin:.5em .5em .5em 2.25em;padding:0}.h5p-dragquestion .h5p-draggable>ul>li{background:0 0;list-style:disc outside none;padding:0;margin:0}.h5p-dragquestion .h5p-draggable.ui-draggable-dragging{opacity:.5;box-shadow:0 0 .3em rgba(0,0,0,.2)}.h5p-dragquestion .h5p-draggable.ui-state-disabled{opacity:1;cursor:default;-webkit-box-shadow:none;-moz-box-shadow:none;box-shadow:none}.h5p-dragquestion .h5p-draggable p{margin:0;padding:0}.h5p-dragquestion .h5p-draggable span{line-height:1em}.h5p-dragquestion .h5p-dropped.h5p-correct,.h5p-dragquestion .h5p-dropzone.h5p-correct-answer{color:#255c41;border:.1em solid #9dd8bb;box-shadow:none;background:#9dd8bb}.h5p-dragquestion .h5p-dropped.h5p-wrong{border:.1em solid #f7d0d0;color:#b71c1c;background:#f7d0d0}.h5p-dragquestion .h5p-dropped.h5p-correct,.h5p-dragquestion .h5p-dropped.h5p-wrong{text-align:left}.h5p-dragquestion .h5p-draggable.h5p-correct:after,.h5p-dragquestion .h5p-draggable.h5p-wrong:after{font-family:H5PFontAwesome4;font-size:.75em;font-weight:400;position:absolute;right:.1em;bottom:0;background:inherit;-webkit-border-radius:.25em;-moz-border-radius:.25em;border-radius:.25em;line-height:1;padding:.15em 0 0 .2em}.h5p-dragquestion .h5p-draggable.h5p-correct.h5p-advanced-text:after,.h5p-dragquestion .h5p-draggable.h5p-wrong.h5p-advanced-text:after{background:0 0}.h5p-dragquestion .h5p-dropped.h5p-correct:after{content:"\f00c"}.h5p-dragquestion .h5p-dropped.h5p-wrong:after{content:"\f00d"}.h5p-dragquestion .h5p-dropzone{z-index:2;position:absolute}.h5p-dragquestion .h5p-dropzone>.h5p-inner{height:100%;position:relative;box-sizing:border-box;-moz-box-sizing:border-box;background:#f5f5f5}.h5p-dragquestion .h5p-dropzone.h5p-has-label>.h5p-inner{border-radius:0 0 .25em .25em}.h5p-dragquestion .h5p-dq-highlight-dz .h5p-dropzone>.h5p-inner.h5p-active,.h5p-dragquestion .h5p-dq-highlight-dz-always .h5p-dropzone>.h5p-inner{padding:0;border:2px dashed #666}.h5p-dragquestion .h5p-dropzone>.h5p-inner.h5p-over{background:#edd6e9}.h5p-dragquestion .h5p-label{line-height:1.25em;padding-left:.5em;padding-right:.5em;right:0;left:0;bottom:100%;white-space:nowrap;border-radius:.25em .25em 0 0;position:absolute;background:#ddd}.h5p-dragquestion .h5p-label>div{text-overflow:ellipsis;overflow:hidden}.h5p-dragquestion .h5p-dropzone-answer{position:absolute;top:100%;margin-top:.125em;right:0;padding:.25em .625em;font-size:.625em;line-height:100%;border-radius:.25em}.h5p-dragquestion .h5p-dropzone .joubel-tip-container{position:absolute;right:.5em;bottom:0;font-size:.8em}.h5p-dragquestion.h5p-fullscreen>.h5p-question-buttons,.h5p-dragquestion.h5p-fullscreen>.h5p-question-feedback,.h5p-dragquestion.h5p-fullscreen>.h5p-question-introduction{margin-left:1em;margin-right:1em}.h5p-dragquestion .h5p-my-fullscreen-button-enter,.h5p-dragquestion .h5p-my-fullscreen-button-exit{cursor:pointer;font-size:1.5em;color:#1a73d9;position:absolute;right:10px;top:10px;z-index:1}.h5p-dragquestion .h5p-my-fullscreen-button-enter{line-height:1.5em;width:1.5em;height:1.5em;text-indent:.4em}.h5p-dragquestion .h5p-my-fullscreen-button-exit{line-height:2em;width:2.2em;height:2.2em;text-indent:.25em}.h5p-dragquestion .h5p-my-fullscreen-button-enter:before{font-family:H5PFontAwesome4;content:"\f065"}.h5p-dragquestion .h5p-my-fullscreen-button-exit:before{font-family:H5PFontAwesome4;content:"\f066";font-size:2em}.h5p-dragquestion .h5p-dq-no-dz{position:absolute}.h5p-dragquestion .h5p-dragquestion-introduction{outline:0}.h5p-dragquestion .h5p-question-minus-one,.h5p-dragquestion .h5p-question-plus-one{width:1.25em;height:calc(1.25em * .638297872);top:-.15em;right:-.15em}</style>
         
+        <style>
+            /* Statement cards: solid background so the text stays readable on top of the bowls. */
+            .h5p-dragquestion .h5p-draggable.h5p-advanced-text {
+                box-sizing: border-box;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0 0.3em;
+                border-radius: 0.4em;
+                background-color: #fffaf0 !important;
+            }
+            .h5p-dragquestion .h5p-draggable.h5p-dropped { background-color: #e3eefa !important; }
+            .h5p-dragquestion .h5p-draggable.h5p-dropped.h5p-correct { background-color: #c5ead7 !important; }
+            .h5p-dragquestion .h5p-draggable.h5p-dropped.h5p-wrong { background-color: #f9dcdc !important; }
+            .h5p-dragquestion .h5p-draggable.h5p-advanced-text p {
+                font-size: 0.78em;
+                line-height: 1.12;
+                text-align: center;
+            }
+            .h5p-dragquestion .h5p-static.h5p-advanced-text {
+                box-sizing: border-box;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+            }
+            .h5p-dragquestion > .h5p-question-content > .h5p-inner {
+                background-size: cover !important;
+                background-position: center bottom !important;
+            }
+
+            /* Button, score and feedback share one row, so checking answers does not add height. */
+            .h5p-container.h5p-dragquestion { width: 100%; display: flex; flex-wrap: wrap; align-items: center; margin: 0 auto; }
+            .h5p-dragquestion > .h5p-question-introduction,
+            .h5p-dragquestion > .h5p-question-content { flex: 0 0 100%; min-width: 0; box-sizing: border-box; margin: 0; padding: 0; border: 0; }
+            .h5p-dragquestion > .h5p-question-introduction { padding: 6px 10px; }
+            .h5p-dragquestion > .h5p-question-buttons.h5p-question-visible { order: 2; flex: 0 0 auto; width: 7.5em; margin: 4px 8px 4px 4px; }
+            .h5p-dragquestion > .h5p-question-scorebar.h5p-question-visible { order: 3; flex: 0 0 auto; margin: 0; }
+            .h5p-dragquestion > .h5p-question-feedback.h5p-question-visible { order: 4; flex: 1 1 0; min-width: 0; margin: 0 8px; font-size: 0.82em; line-height: 1.2; }
+            .h5p-dragquestion .h5p-question-visible .h5p-question-feedback-content.has-content { margin: 0; }
+
+            /* The popup header already shows the activity title. */
+            .in-popup .h5p-dragquestion > .h5p-question-introduction { display: none; }
+            /* Room for "Mark Activity Completed", which activity_02_03_sorting.html puts in this row
+               (its 782px breakpoint is this 760px plus the frame around the iframe). */
+            @media (min-width: 760px) {
+                .in-popup .h5p-dragquestion > .h5p-question-feedback.h5p-question-visible { margin-right: 215px; }
+            }
+
+            /* Phones and portrait tablets. */
+            .narrow .h5p-dragquestion .h5p-draggable.h5p-advanced-text { padding: 0 0.15em; }
+            .narrow .h5p-dragquestion .h5p-draggable.h5p-advanced-text p { font-size: 0.7em; line-height: 1.06; }
+            .narrow .h5p-dragquestion .h5p-static.h5p-advanced-text { font-size: 0.8em; }
+            .narrow .h5p-dragquestion > .h5p-question-buttons,
+            .narrow .h5p-dragquestion > .h5p-question-scorebar { font-size: 0.8em; }
+            .narrow .h5p-dragquestion > .h5p-question-feedback.h5p-question-visible { flex-basis: 100%; margin: 0 4px 4px; }
+        </style>
+        <script>
+            // Position the cards and buckets for the screen shape: must run before H5P builds the activity.
+            (function () {
+                try {
+                    if (window.top.document.querySelector(".activity-popup-modal, .skill8-activity-modal")) {
+                        document.documentElement.classList.add("in-popup");
+                    }
+                } catch (error) {
+                    // Cross-origin parent.
+                }
+
+                var portrait = window.screen.height > window.screen.width;
+                var narrow = window.innerWidth < (portrait ? 760 : 600);
+                if (narrow) document.documentElement.classList.add("narrow");
+
+                // All values are in canvas units; H5P wants x/y in % and sizes in em (16 units).
+                var L = narrow
+                    ? { w: 380, h: 554, columns: 3, card: [123, 64], pitch: [126, 66], top: 3,
+                        zone: [126, 265], zonePitch: 126, zoneTop: 267, bowl: [112, 68], bowlTop: 460, labelTop: 533, label: [112, 19] }
+                    : { w: 1000, h: 350, columns: 6, card: [162, 70], pitch: [166, 74], top: 5,
+                        zone: [330, 146], zonePitch: 333, zoneTop: 155, bowl: [200, 122], bowlTop: 195, labelTop: 321, label: [150, 26] };
+
+                var labelScale = narrow ? 0.8 : 1; // Matches the .narrow label font size.
+
+                var content = H5PIntegration.contents["cid-2974521842"];
+                var params = JSON.parse(content.jsonContent);
+                var task = params.question.task;
+                params.question.settings.size = { width: L.w, height: L.h };
+
+                function place(item, x, y, width, height) {
+                    item.x = x / L.w * 100;
+                    item.y = y / L.h * 100;
+                    item.width = width / 16;
+                    item.height = height / 16;
+                }
+
+                [6, 7, 12, 10, 9, 16, 8, 13, 11, 14, 15, 17].forEach(function (id, n) {
+                    var left = (L.w - L.columns * L.pitch[0] + L.pitch[0] - L.card[0]) / 2;
+                    place(
+                        task.elements[id],
+                        left + (n % L.columns) * L.pitch[0],
+                        L.top + Math.floor(n / L.columns) * L.pitch[1],
+                        L.card[0],
+                        L.card[1]
+                    );
+                });
+                task.dropZones.forEach(function (zone, i) {
+                    var center = L.w / 2 + (i - 1) * L.zonePitch;
+                    place(zone, center - L.zone[0] / 2, L.zoneTop, L.zone[0], L.zone[1]);
+                    place(task.elements[i], center - L.bowl[0] / 2, L.bowlTop, L.bowl[0], L.bowl[1]);
+                    place(task.elements[i + 3], center - L.label[0] / 2, L.labelTop, L.label[0] / labelScale, L.label[1] / labelScale);
+                });
+                content.jsonContent = JSON.stringify(params);
+            })();
+        </script>
+        <script>
+            // Scale the activity so the whole popup (or window) fits without scrolling.
+            (function () {
+                var pending = 0;
+
+                function fit() {
+                    pending = 0;
+                    var root = document.querySelector(".h5p-container.h5p-dragquestion");
+                    var canvas = root && root.querySelector(".h5p-question-content > .h5p-inner");
+                    if (!canvas || !canvas.offsetHeight || document.fullscreenElement) return;
+
+                    // Height taken by everything around the canvas, at every iframe level.
+                    var used = document.documentElement.offsetHeight - canvas.offsetHeight;
+                    var available = window.innerHeight;
+                    try {
+                        for (var win = window; win.frameElement; win = win.parent) {
+                            var frame = win.frameElement;
+                            var modal = frame.closest(".activity-popup-modal, .skill8-activity-modal");
+                            available = win.parent.innerHeight;
+                            if (modal) {
+                                var body = frame.closest(".activity-popup-modal__body") || modal;
+                                var maxHeight = parseFloat(win.parent.getComputedStyle(modal).maxHeight);
+                                used += modal.offsetHeight - body.clientHeight + body.scrollHeight - frame.offsetHeight;
+                                available = maxHeight || available * 0.9;
+                                break;
+                            }
+                            if (win.parent.frameElement) {
+                                used += frame.ownerDocument.documentElement.offsetHeight - frame.offsetHeight;
+                            }
+                        }
+                    } catch (error) {
+                        // Cross-origin parent: fit to this window only.
+                    }
+
+                    var size = H5P.instances[0].options.question.settings.size;
+                    var height = Math.max(available - used - 8, 180);
+                    var width = Math.min(Math.floor(height * size.width / size.height), document.body.clientWidth);
+                    if (Math.abs(root.offsetWidth - width) > 1) {
+                        root.style.maxWidth = width + "px";
+                        H5P.instances[0].trigger("resize");
+                    }
+                }
+
+                function schedule() {
+                    if (!pending) pending = requestAnimationFrame(fit);
+                }
+
+                window.addEventListener("load", function () {
+                    var observer = new ResizeObserver(schedule);
+                    observer.observe(document.documentElement);
+                    try {
+                        for (var win = window; win.frameElement; win = win.parent) {
+                            // Every wrapper up to the popup, so the completion message also triggers a refit.
+                            var el = win.frameElement.parentElement;
+                            for (; el && !el.matches(".activity-popup-modal, body"); el = el.parentElement) {
+                                observer.observe(el);
+                            }
+                            win.parent.addEventListener("resize", schedule);
+                        }
+                    } catch (error) {
+                        // Cross-origin parent.
+                    }
+                    schedule();
+                });
+            })();
+        </script>
     </head>
     <body>
         <div style="margin: 0px 0px;">
@@ -58,14 +236,36 @@ H5P.RequestQueue=((i,t)=>{function e(e){t.call(this),this.processingQueue=!1,thi
         </div>
         <script>
             (function () {
-                var notified = false;
-                function notifyParentComplete() {
-                    if (notified || window.parent === window) return;
-                    notified = true;
+                var completedSent = false;
+                function postResult(raw, max, passed) {
+                    if (window.parent === window) return;
                     window.parent.postMessage(
-                        { type: "SKILL8_ACTIVITY_COMPLETE", itemId: "activity_02_03_sorting" },
+                        {
+                            type: "LUMI_H5P_RESULT",
+                            itemId: "activity_02_03_sorting",
+                            score: raw,
+                            maxScore: max,
+                            passed: passed
+                        },
                         window.location.origin
                     );
+                    if (passed && !completedSent) {
+                        completedSent = true;
+                        window.parent.postMessage(
+                            {
+                                type: "SKILL8_ACTIVITY_COMPLETE",
+                                itemId: "activity_02_03_sorting",
+                                completionEvidencePayload: {
+                                    completed: true,
+                                    source: "lumi_h5p",
+                                    score: raw,
+                                    total: max,
+                                    percentage: 100
+                                }
+                            },
+                            window.location.origin
+                        );
+                    }
                 }
                 function attachH5PListener() {
                     if (!window.H5P || !H5P.externalDispatcher || typeof H5P.externalDispatcher.on !== "function") {
@@ -73,10 +273,13 @@ H5P.RequestQueue=((i,t)=>{function e(e){t.call(this),this.processingQueue=!1,thi
                     }
                     H5P.externalDispatcher.on("xAPI", function (event) {
                         var verb = event && typeof event.getVerb === "function" ? event.getVerb() : "";
+                        if (verb !== "completed" && verb !== "answered") return;
                         var result = event && event.data && event.data.statement && event.data.statement.result;
-                        if ((verb === "completed" || verb === "answered") && (!result || result.completion !== false)) {
-                            notifyParentComplete();
-                        }
+                        var score = result && result.score ? result.score : null;
+                        var raw = score && typeof score.raw === "number" ? score.raw : (typeof event.getScore === "function" ? event.getScore() : 0);
+                        var max = score && typeof score.max === "number" ? score.max : (typeof event.getMaxScore === "function" ? event.getMaxScore() : 0);
+                        var passed = max > 0 ? raw >= max : Boolean(result && result.success === true);
+                        postResult(raw, max, passed);
                     });
                     return true;
                 }

@@ -3,20 +3,23 @@ import { isHtmlIframeActivity, POPUP_TEMPLATE_CATEGORIES } from "./popupTemplate
 
 export default function PracticePopupTemplate({
   activity,
+  modalRef,
+  modalClassName: extraModalClassName = "",
   isSubmitting,
   onClose,
   header,
   children,
 }) {
   const hasIframe = isHtmlIframeActivity(activity);
-  const modalClassName = hasIframe
+  const baseClassName = hasIframe
     ? "activity-popup-modal--practice activity-popup-modal--has-iframe"
     : "activity-popup-modal--practice";
 
   return (
     <PopupTemplateShell
       templateCategory={POPUP_TEMPLATE_CATEGORIES.PRACTICE}
-      modalClassName={modalClassName}
+      modalRef={modalRef}
+      modalClassName={`${baseClassName} ${extraModalClassName}`.trim()}
       isSubmitting={isSubmitting}
       onClose={onClose}
       header={header}

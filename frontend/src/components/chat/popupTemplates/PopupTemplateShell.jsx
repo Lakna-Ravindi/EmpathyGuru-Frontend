@@ -2,6 +2,7 @@ import "./PopupTemplates.css";
 
 export default function PopupTemplateShell({
   templateCategory,
+  modalRef = null,
   modalClassName = "",
   bodyClassName = "",
   isSubmitting = false,
@@ -22,6 +23,7 @@ export default function PopupTemplateShell({
       }}
     >
       <div
+        ref={modalRef}
         className={`activity-popup-modal flex flex-col rounded-2xl border border-gray-200 bg-white shadow-xl overflow-hidden font-sans ${modalClassName}`.trim()}
         data-popup-template={templateCategory}
       >

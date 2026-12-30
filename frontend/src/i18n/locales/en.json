@@ -934,6 +934,25 @@
     "missingSkillId": "This activity is missing its skill identifier and cannot be saved from this tab.",
     "loadActivityError": "Unable to load this activity. Please return to the learning page and try again.",
     "missingActivityId": "No activity ID was provided for this preview.",
-    "saveProgressError": "Unable to save your progress."
+    "saveProgressError": "Unable to save your progress.",
+    "startActivity": "Start Activity",
+    "reviewActivity": "Review Activity",
+    "reflection": "Reflection",
+    "optional": "Optional",
+    "saved": "Saved",
+    "openReflection": "Open Reflection",
+    "reviewReflection": "Review Reflection",
+    "objectives": "Objectives",
+    "requiredItems": "Required items",
+    "finalQuiz": "Final Quiz",
+    "introduction": "Introduction",
+    "introductionVideo": "Introduction Video",
+    "introductionVideoDescription": "Watch this introduction before beginning the learning objectives.",
+    "readContent": "Read Content",
+    "reviewContent": "Review Content",
+    "markAsRead": "Mark As Read",
+    "read": "Read",
+    "unread": "Unread",
+    "startPractice": "Start Practice"
   }
 }
