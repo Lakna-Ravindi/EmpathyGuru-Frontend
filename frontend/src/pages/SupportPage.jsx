@@ -32,16 +32,20 @@ const GUIDE_ICONS = {
 };
 
 export default function SupportPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [activeTab, setActiveTab] = useState("all"); // "all" | "guide" | "questions"
   const tips = t("support.tips", { returnObjects: true }) || CHAT_USAGE_TIPS;
+  const suggestedQuestions = useMemo(() => {
+    const localized = t("support.suggestedQuestions", { returnObjects: true });
+    return Array.isArray(localized) ? localized : SUPPORT_SUGGESTED_QUESTIONS;
+  }, [t, i18n.language]);
   const [selectedSkillId, setSelectedSkillId] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [copiedKey, setCopiedKey] = useState("");
 
   const filteredSkills = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return SUPPORT_SUGGESTED_QUESTIONS.filter(
+    return suggestedQuestions.filter(
       (skill) => selectedSkillId === "all" || skill.skillId === selectedSkillId
     )
       .map((skill) => {
@@ -60,7 +64,7 @@ export default function SupportPage() {
         return { ...skill, objectives };
       })
       .filter((skill) => skill.objectives.length > 0);
-  }, [selectedSkillId, searchQuery]);
+  }, [suggestedQuestions, selectedSkillId, searchQuery]);
 
   const handleCopyQuestion = async (question, key) => {
     try {
@@ -233,7 +237,7 @@ export default function SupportPage() {
                 >
                   {t("support.allSkills")}
                 </button>
-                {SUPPORT_SUGGESTED_QUESTIONS.map((skill) => (
+                {suggestedQuestions.map((skill) => (
                   <button
                     key={skill.skillId}
                     type="button"
