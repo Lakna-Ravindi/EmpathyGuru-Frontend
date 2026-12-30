@@ -24,29 +24,21 @@ function loadSkill2() {
   return skills.find((s) => s.skill_id === "skill_02");
 }
 
-test("Skill 2 learning sequence places video_02_02, Late Assignment Submission, guided reflection, and Attention Stability in exact order", () => {
+test("Skill 2 learning sequence places Late Assignment Submission and Attention Stability in order without removed reflection_02_05", () => {
   const skill2 = loadSkill2();
   const filtered = filterContentPageSkill(skill2);
   const flow = buildSkill2LearningSequence(filtered);
 
-  assert.ok(flow.video0202);
   assert.ok(flow.lateAssignment);
-  assert.ok(flow.guidedReflection);
   assert.ok(flow.attentionStability);
 
   const stepTypes = flow.sequence.map((s) => s.stepType);
-  const videoIdx = stepTypes.indexOf("video_preview");
   const actIdx = stepTypes.indexOf("scenario_activity");
-  const refIdx = stepTypes.indexOf("guided_reflection");
   const attIdx = stepTypes.indexOf("attention_stability");
 
-  assert.ok(videoIdx > 0, "Existing learning content must precede video_02_02");
-  assert.equal(actIdx, videoIdx + 1, "Late Assignment Submission must immediately follow video_02_02");
-  assert.equal(refIdx, actIdx + 1, "Guided reflection must immediately follow Late Assignment Submission");
-  assert.equal(attIdx, refIdx + 1, "Attention Stability must immediately follow guided reflection");
-
-  const video0202Count = flow.sequence.filter((s) => s.item?.item_id === "video_02_02").length;
-  assert.equal(video0202Count, 1);
+  assert.ok(actIdx >= 0);
+  assert.equal(attIdx, actIdx + 1, "Attention Stability must immediately follow Late Assignment Submission");
+  assert.equal(stepTypes.includes("guided_reflection"), false);
 });
 
 test("Late Assignment Submission is a Video-Based Activity without dialogue, with exact debrief & video-based reflection", () => {
@@ -66,14 +58,7 @@ test("Late Assignment Submission is a Video-Based Activity without dialogue, wit
   assert.equal(act.content_path, "/activities/skill_02/activity_02_04_late_assignment.html");
   assert.equal(act.dialogue_lines, undefined);
 
-  assert.equal(obj5.reflection?.item_id, "reflection_02_05");
-  assert.equal(obj5.reflection?.display_category, "Video-Based Activity");
-  assert.equal(obj5.reflection?.requires_video, "video_02_02");
-  assert.equal(
-    obj5.reflection?.question,
-    "You are participating in a team activity and notice that you are suddenly becoming overly aggressive and competitive. How will you apply awareness here?",
-  );
-  assert.equal(detectActivityRendererType({ ...obj5.reflection, type: "reflection" }), "reflection_text");
+  assert.equal(obj5.reflection, null);
 });
 
 test("getSkill2PostVideoRecommendations gates activity and reflection behind video_02_02 completion like Skill 8", () => {

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { AlertCircle, Check, CheckCircle2, RotateCcw } from "lucide-react";
 import { ambientSoundManager } from "../../theme/ambientSoundManager";
 import {
@@ -40,13 +41,16 @@ export default function ActivityRunner({
   isSubmitting = false,
   submitError = "",
   continueLabel = "Continue",
-  closeLabel = "Close",
+  closeLabel,
+  showBottomClose = true,
   savedReflection = "",
   quizScore = null,
   onSubmit,
   onInterruptToChat,
   onClose,
 }) {
+  const { t } = useTranslation();
+  const resolvedCloseLabel = closeLabel || t("common.close", "Close");
   const [selectedOption, setSelectedOption] = useState(null);
   const [reflectionText, setReflectionText] = useState(
     typeof savedReflection === "string" ? savedReflection : "",
@@ -490,23 +494,23 @@ export default function ActivityRunner({
                   onClick={() => onClose?.()}
                   className="activity-popup-modal__btn-primary rounded-lg px-4 py-2 text-xs font-semibold transition-colors"
                 >
-                  {closeLabel}
+                  {resolvedCloseLabel}
                 </button>
               )}
             </div>
           )}
-          {!completedFeedback && isCompleted && retryingInReview && onClose && (
+          {!completedFeedback && isCompleted && retryingInReview && showBottomClose && onClose && (
             <div className="flex justify-end border-t border-gray-100 pt-3">
               <button
                 type="button"
                 onClick={() => onClose?.()}
                 className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
               >
-                {closeLabel}
+                {resolvedCloseLabel}
               </button>
             </div>
           )}
-          {!isCompleted && !completedFeedback && onClose && (
+          {!isCompleted && !completedFeedback && showBottomClose && onClose && (
             <div className="flex justify-end border-t border-gray-100 pt-3">
               <button
                 type="button"
@@ -514,7 +518,7 @@ export default function ActivityRunner({
                 disabled={isSubmitting}
                 className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
               >
-                {closeLabel}
+                {resolvedCloseLabel}
               </button>
             </div>
           )}
@@ -638,7 +642,7 @@ export default function ActivityRunner({
                       disabled={isSubmitting}
                       className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
                     >
-                      {closeLabel}
+                      {resolvedCloseLabel}
                     </button>
                   )}
                   <button
@@ -678,7 +682,7 @@ export default function ActivityRunner({
                     className="activity-popup-modal__btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition-colors"
                   >
                     <Check size={14} />
-                    {isCompleted ? closeLabel : continueLabel}
+                    {isCompleted ? resolvedCloseLabel : continueLabel}
                   </button>
                 )}
               </div>
@@ -1013,7 +1017,7 @@ export default function ActivityRunner({
                     className="activity-popup-modal__btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold transition-colors"
                   >
                     <Check size={14} />
-                    {isCompleted ? closeLabel : continueLabel}
+                    {isCompleted ? resolvedCloseLabel : continueLabel}
                   </button>
                 )}
               </>
@@ -1029,14 +1033,14 @@ export default function ActivityRunner({
                     Talk in Chat
                   </button>
                 )}
-                {onClose && (
+                {showBottomClose && onClose && (
                   <button
                     type="button"
                     onClick={() => onClose?.()}
                     disabled={isSubmitting}
                     className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
                   >
-                    {closeLabel}
+                    {resolvedCloseLabel}
                   </button>
                 )}
                 {!(rendererType === "video" && videoCheckQuestions.length === 0) && (
@@ -1047,9 +1051,9 @@ export default function ActivityRunner({
                   >
                     <Check size={14} />
                     {isSubmitting
-                      ? "Saving..."
+                      ? t("common.saving", "Saving...")
                       : rendererType === "learning_content"
-                        ? "Mark as Read"
+                        ? t("content.markAsRead", "Mark as Read")
                         : rendererType === "reflection_text"
                           ? "Submit"
                           : "Submit Activity"}
@@ -1076,14 +1080,14 @@ export default function ActivityRunner({
         </div>
       )}
 
-      {(isLoading || loadError || !hasCompleteData) && onClose && (
+      {(isLoading || loadError || !hasCompleteData) && showBottomClose && onClose && (
         <div className="flex justify-end border-t border-gray-100 pt-3">
           <button
             type="button"
             onClick={() => onClose?.()}
             className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
           >
-            {closeLabel}
+            {resolvedCloseLabel}
           </button>
         </div>
       )}

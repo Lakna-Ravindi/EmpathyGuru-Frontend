@@ -11,19 +11,15 @@ const itemIdOf = (item) =>
       "";
 
 const FLOW_ITEM_IDS = new Set([
-  "video_02_02",
   "activity_02_04_late_assignment",
-  "reflection_02_05",
   "content_02_03_attention_stability",
 ]);
 
 /**
  * Build the ordered Skill 2 (Ethical Mindfulness) learning sequence:
  * 1. Existing learning content
- * 2. video_02_02 video preview
- * 3. Late Assignment Submission video-based activity
- * 4. Video-based guided reflection
- * 5. Attention Stability and Metacognitive Awareness learning content
+ * 2. Late Assignment Submission activity
+ * 3. Attention Stability and Metacognitive Awareness learning content
  */
 export function buildSkill2LearningSequence(skillDetail) {
   const skill = skillDetail?.skill || skillDetail;
@@ -60,25 +56,19 @@ export function buildSkill2LearningSequence(skillDetail) {
     }
   }
 
-  const video0202 = byId.get("video_02_02") || null;
   const lateAssignment = byId.get("activity_02_04_late_assignment") || null;
-  const guidedReflection = byId.get("reflection_02_05") || null;
   const attentionStability = byId.get("content_02_03_attention_stability") || null;
 
   const sequence = [
     ...existingContent.map((item) => ({ stepType: "existing", item })),
-    ...(video0202 ? [{ stepType: "video_preview", item: video0202 }] : []),
     ...(lateAssignment ? [{ stepType: "scenario_activity", item: lateAssignment }] : []),
-    ...(guidedReflection ? [{ stepType: "guided_reflection", item: guidedReflection }] : []),
     ...(attentionStability ? [{ stepType: "attention_stability", item: attentionStability }] : []),
   ];
 
   return {
     sequence,
     flowItemIds: FLOW_ITEM_IDS,
-    video0202,
     lateAssignment,
-    guidedReflection,
     attentionStability,
   };
 }

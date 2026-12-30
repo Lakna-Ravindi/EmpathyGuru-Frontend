@@ -1,14 +1,20 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { X } from "lucide-react";
-import { detectActivityRendererType } from "../../utils/embeddedActivityMeta";
+import { Maximize2, Minimize2, X } from "lucide-react";
+import {
+  detectActivityRendererType,
+  getVideoContentFormat,
+} from "../../utils/embeddedActivityMeta";
 import { getActivityId } from "../../utils/activityPreview";
+import { getFullscreenElement } from "../../utils/fullscreen";
+import { useElementFullscreen } from "../../hooks/useElementFullscreen";
 import ActivityRunner from "../content/ActivityRunner";
 import PreviewPopupHeader from "../content/PreviewPopupHeader";
 import "../../pages/ContentPage.css";
 import {
   getPopupTemplateComponent,
+  isHtmlIframeActivity,
   resolvePopupTemplateCategory,
 } from "./popupTemplates";
 
@@ -39,6 +45,12 @@ function ActivityPopupModalContent({
   const rendererType = detectActivityRendererType(activity);
   const templateCategory = resolvePopupTemplateCategory(activity);
   const PopupTemplate = getPopupTemplateComponent(templateCategory);
+  const modalRef = useRef(null);
+  const { isFullscreen, isFallbackFullscreen, toggleFullscreen } =
+    useElementFullscreen(modalRef);
+  const canFullscreen =
+    isHtmlIframeActivity(activity) ||
+    (rendererType === "video" && getVideoContentFormat(activity) === "html");
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -48,6 +60,7 @@ function ActivityPopupModalContent({
     }
     const handleKeyDown = (event) => {
       if (event.key === "Escape" && !isSubmitting) {
+        if (getFullscreenElement()) return;
         onClose?.();
       }
     };
@@ -72,6 +85,18 @@ function ActivityPopupModalContent({
       className="activity-popup-modal__header"
       actions={
         <div className="flex items-center gap-1 shrink-0">
+          {canFullscreen && (
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-pressed={isFullscreen}
+              aria-label={isFullscreen ? "Exit Full Screen" : "Full Screen"}
+              title={isFullscreen ? "Exit Full Screen" : "Full Screen"}
+              className="rounded-lg p-1.5 text-gray-500 hover:bg-white/80 hover:text-gray-800 transition-colors"
+            >
+              {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => !isSubmitting && onClose?.()}
@@ -86,9 +111,18 @@ function ActivityPopupModalContent({
     />
   );
 
+  const fullscreenModalClasses = [
+    isFullscreen ? "activity-popup-modal--fullscreen" : "",
+    isFallbackFullscreen ? "is-fullscreen-fallback" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   const modalContent = (
     <PopupTemplate
       activity={activity}
+      modalRef={modalRef}
+      modalClassName={fullscreenModalClasses}
       isSubmitting={isSubmitting}
       onClose={onClose}
       header={header}
@@ -101,6 +135,7 @@ function ActivityPopupModalContent({
         isSubmitting={isSubmitting}
         submitError={submitError}
         continueLabel={resolvedContinueLabel}
+        showBottomClose={false}
         savedReflection={savedReflection}
         quizScore={quizScore}
         onSubmit={onSubmit}

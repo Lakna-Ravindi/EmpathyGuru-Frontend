@@ -5,6 +5,142 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ethical Mindfulness 12-Statement Sorting — Empathy Learning</title>
   <link rel="stylesheet" href="../shared/activity-base.css" />
+  <style>
+    /* Responsive, popup-friendly layout for Ethical Mindfulness 12-Statement Sorting */
+    html[data-in-popup="true"] .act-shell { padding: 0; }
+    html[data-in-popup="true"] .act-card { border: 0; box-shadow: none; }
+    html[data-in-popup="true"] .act-header { padding: 10px 14px; }
+    html[data-in-popup="true"] .act-body { padding: 12px 14px 16px; }
+
+    .act-pool {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      align-items: stretch;
+    }
+
+    .act-pool-title {
+      grid-column: 1 / -1;
+      margin-bottom: 2px;
+    }
+
+    .act-pool .act-bucket-empty {
+      grid-column: 1 / -1;
+      padding: 10px 12px;
+    }
+
+    .act-chip {
+      width: 100%;
+      height: 100%;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.42;
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .act-buckets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+
+    .act-bucket {
+      min-width: 0;
+      min-height: 170px;
+      padding: 12px;
+      gap: 8px;
+      border-top-width: 4px;
+      overflow-wrap: break-word;
+    }
+
+    .act-bucket:nth-child(1) {
+      border-top-color: #c2410c;
+    }
+    .act-bucket:nth-child(1) .act-bucket-header {
+      color: #9a3412;
+    }
+
+    .act-bucket:nth-child(2) {
+      border-top-color: #0f766e;
+    }
+    .act-bucket:nth-child(2) .act-bucket-header {
+      color: #115e59;
+    }
+
+    .act-bucket:nth-child(3) {
+      border-top-color: #4338ca;
+    }
+    .act-bucket:nth-child(3) .act-bucket-header {
+      color: #3730a3;
+    }
+
+    .act-bucket-header {
+      font-size: 14px;
+      font-weight: 700;
+      padding-bottom: 6px;
+      margin-bottom: 0;
+    }
+
+    .act-bucket > .act-item-feedback {
+      margin-top: 0;
+      margin-bottom: 4px;
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--act-muted);
+    }
+
+    .act-bucket .act-bucket-empty {
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px dashed var(--act-border);
+      border-radius: 8px;
+      background: var(--act-surface-muted);
+    }
+
+    .act-placed-item {
+      padding: 9px 10px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .act-placed-top {
+      gap: 6px;
+    }
+
+    .act-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--act-border);
+    }
+
+    @media (max-width: 760px) {
+      .act-pool {
+        grid-template-columns: 1fr;
+      }
+
+      .act-buckets {
+        grid-template-columns: 1fr;
+      }
+
+      .act-bucket {
+        min-height: 120px;
+      }
+    }
+  </style>
 </head>
 <body>
   <div id="activity-root"></div>
@@ -16,91 +152,114 @@
   "interaction_type": "practical",
   "title": "Ethical Mindfulness 12-Statement Sorting",
   "duration": "8 minutes",
-  "instructions": "Drag each statement into the correct bucket: Heedfulness, Mindfulness, or Awareness.",
+  "instructions": "Drag each statement into the correct bucket: Heedfulness, Mindfulness, or Awareness. You can also click a statement and then click a bucket to place it.",
   "buckets": [
-    "Heedfulness",
-    "Mindfulness",
-    "Awareness"
+    {
+      "id": "Heedfulness",
+      "label": "Heedfulness",
+      "description": "Recognizing potential harm before acting and pausing with care."
+    },
+    {
+      "id": "Mindfulness",
+      "label": "Mindfulness",
+      "description": "Intentionally recalling your values and principles to guide behaviour."
+    },
+    {
+      "id": "Awareness",
+      "label": "Awareness",
+      "description": "Noticing your thoughts, words, and tone in the present moment."
+    }
   ],
   "items": [
     {
       "id": "em_1",
       "text": "I notice my hands shaking and I'm about to send an angry text.",
       "correct_bucket": "Heedfulness",
-      "reason": "Notices the danger before acting"
+      "reason": "Notices the danger before acting",
+      "feedback": "Notices the danger before acting."
     },
     {
       "id": "em_2",
       "text": "I remind myself that I value honesty, so I won't copy my friend's answers.",
       "correct_bucket": "Mindfulness",
-      "reason": "Recalls a value to guide behaviour"
+      "reason": "Recalls a value to guide behaviour",
+      "feedback": "Recalls a value to guide behaviour."
     },
     {
       "id": "em_3",
       "text": "While talking, I realise my voice has become louder and sharper.",
       "correct_bucket": "Awareness",
-      "reason": "Monitors words and tone in the moment"
+      "reason": "Monitors words and tone in the moment",
+      "feedback": "Monitors words and tone in the moment."
     },
     {
       "id": "em_4",
       "text": "I see that a joke I'm about to tell could embarrass a classmate.",
       "correct_bucket": "Heedfulness",
-      "reason": "Recognises potential harm in advance"
+      "reason": "Recognises potential harm in advance",
+      "feedback": "Recognises potential harm in advance."
     },
     {
       "id": "em_5",
       "text": "Before replying to my lecturer, I recall that I want to be respectful even when I disagree.",
       "correct_bucket": "Mindfulness",
-      "reason": "Keeps a value in mind under pressure"
+      "reason": "Keeps a value in mind under pressure",
+      "feedback": "Keeps a value in mind under pressure."
     },
     {
       "id": "em_6",
       "text": "I notice that right now I'm rushing and not really listening to my teammate.",
       "correct_bucket": "Awareness",
-      "reason": "Present-moment awareness of one's behaviour"
+      "reason": "Present-moment awareness of one's behaviour",
+      "feedback": "Present-moment awareness of one's behaviour."
     },
     {
       "id": "em_7",
       "text": "I feel an urge to post a harsh comment and stop to think about who it might hurt.",
       "correct_bucket": "Heedfulness",
-      "reason": "Restraint around something recognised as dangerous"
+      "reason": "Restraint around something recognised as dangerous",
+      "feedback": "Restraint around something recognised as dangerous."
     },
     {
       "id": "em_8",
       "text": "I write 'integrity' on a card and keep it on my desk before the exam.",
       "correct_bucket": "Mindfulness",
-      "reason": "Intentional reminder of a value"
+      "reason": "Intentional reminder of a value",
+      "feedback": "Intentional reminder of a value."
     },
     {
       "id": "em_9",
       "text": "Halfway through the meeting I catch myself interrupting people.",
       "correct_bucket": "Awareness",
-      "reason": "Catches the behaviour as it happens"
+      "reason": "Catches the behaviour as it happens",
+      "feedback": "Catches the behaviour as it happens."
     },
     {
       "id": "em_10",
       "text": "I realise that gossiping about my roommate could damage her trust in me.",
       "correct_bucket": "Heedfulness",
-      "reason": "Sees the harm before it occurs"
+      "reason": "Sees the harm before it occurs",
+      "feedback": "Sees the harm before it occurs."
     },
     {
       "id": "em_11",
       "text": "When tempted to take a shortcut on my report, I recall I want to be someone who can be trusted.",
       "correct_bucket": "Mindfulness",
-      "reason": "Value brought to mind at the point of temptation"
+      "reason": "Value brought to mind at the point of temptation",
+      "feedback": "Value brought to mind at the point of temptation."
     },
     {
       "id": "em_12",
       "text": "As I type this message, I check whether my tone is kind.",
       "correct_bucket": "Awareness",
-      "reason": "Ongoing monitoring while acting"
+      "reason": "Ongoing monitoring while acting",
+      "feedback": "Ongoing monitoring while acting."
     }
   ],
+  "completion_message": "Great work! You sorted all 12 statements into Heedfulness, Mindfulness, and Awareness.",
   "category": "activity",
   "skill_id": "skill_02",
-  "objective_id": "obj_02_02",
-  "asset_path": "/Lumi/skill_02/activity_02_01.html",
-  "lumi_src": "/Lumi/skill_02/activity_02_01.html"
+  "objective_id": "obj_02_02"
 };
   </script>
   <script src="../shared/activity-engine.js"></script>

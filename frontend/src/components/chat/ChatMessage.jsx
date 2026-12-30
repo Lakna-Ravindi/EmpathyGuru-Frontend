@@ -1,5 +1,6 @@
 //src/components/chat/chatMessage.jsx
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 import {
   BookOpen,
@@ -155,6 +156,7 @@ export default function ChatMessage({
   startedActivityIds,
   onSuggestedQuestionSelect,
 }) {
+  const { t } = useTranslation();
   const [activityResponse, setActivityResponse] = useState("");
   const [activityConfirmed, setActivityConfirmed] = useState(false);
   const {
@@ -410,7 +412,7 @@ export default function ChatMessage({
                         : "bg-indigo-100 text-indigo-700"
                     }`}
                   >
-                    {isRead ? "Read ✓" : "Lesson Content"}
+                    {isRead ? `${t("content.read")} ✓` : "Lesson Content"}
                   </span>
                 </div>
 
@@ -491,7 +493,7 @@ export default function ChatMessage({
                     disabled={flowHandled || hasChosen || isLoading}
                     isChosen={isRead}
                     variant="yes"
-                    ariaLabel="Mark as Read"
+                    ariaLabel={t("content.markAsRead", "Mark as Read")}
                     onClick={() => emit(contentAlreadyRead ? "Continue" : "I've finished reading")}
                   >
                     <Check size={14} className="shrink-0" />
@@ -500,7 +502,7 @@ export default function ChatMessage({
                         ? "Marked as Read ✓"
                         : contentAlreadyRead
                           ? "Already Read · Continue"
-                          : "Mark as Read"}
+                          : t("content.markAsRead", "Mark as Read")}
                     </span>
                   </ActionButton>
                 </div>
