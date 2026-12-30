@@ -2,6 +2,7 @@ import { GENERATED_ACTIVITY_HTML_PATHS } from "./generatedActivityHtmlMap.js";
 
 export const SKILL8_HTML_ACTIVITY_IDS = new Set([
   "Video-Based_Activity_02_01",
+  "Video-Based_Activity_03_01",
   "activity_03_03",
   "activity_04_01",
   "activity_04_03",
@@ -15,6 +16,7 @@ export const SKILL8_HTML_ACTIVITY_IDS = new Set([
 ]);
 
 export const HTML_ACTIVITY_SRC_BY_ID = {
+  "Video-Based_Activity_03_01": "/Lumi/skill_03/activity_03_05.html",
   activity_03_03: "/Lumi/skill_03/activity_03_03.html",
   activity_04_01: "/Lumi/skill_04/Skill%2004%20-%20Activity%2001.html",
   activity_04_03: "/Lumi/skill_04/Skill%2004%20-%20Activity%2002.html",

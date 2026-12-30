@@ -1138,8 +1138,214 @@
     draw();
   }
 
+  function renderDialogueTranscript(body, cfg) {
+    var section = el("section", "act-dialogue-section");
+
+    if (cfg.context) {
+      var ctx = el("div", "act-callout");
+      ctx.appendChild(el("div", "act-callout-label", "Scenario Context"));
+      ctx.appendChild(document.createTextNode(cfg.context));
+      section.appendChild(ctx);
+    }
+
+    if (Array.isArray(cfg.participants) && cfg.participants.length) {
+      var pBar = el("div", "act-dialogue-participants");
+      cfg.participants.forEach(function (p) {
+        var key = String(p.id || p.name || "speaker").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        var pill = el("span", "act-participant-pill is-speaker-" + key);
+        pill.appendChild(document.createTextNode(p.name + (p.role ? " (" + p.role + ")" : "")));
+        pBar.appendChild(pill);
+      });
+      section.appendChild(pBar);
+    }
+
+    var dlg = el("div", "act-dialogue");
+    (cfg.dialogue_lines || []).forEach(function (line) {
+      var speakerName = line.speaker || "Speaker";
+      var speakerKey = String(line.speaker_id || speakerName).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      var isThought = line.kind === "thought" || Boolean(line.thought);
+
+      if (isThought) {
+        var thoughtCard = el("div", "act-thought-card is-speaker-" + speakerKey);
+        var tHeader = el("div", "act-thought-header");
+        tHeader.appendChild(el("span", "act-thought-label", speakerName + " — Internal Thought"));
+        if (line.concept) {
+          var conceptKey = String(line.concept).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          tHeader.appendChild(el("span", "act-concept-pill is-" + conceptKey, line.concept));
+        }
+        thoughtCard.appendChild(tHeader);
+        thoughtCard.appendChild(el("div", "act-thought-text", line.text || ""));
+        dlg.appendChild(thoughtCard);
+      } else {
+        var item = el("div", "act-dialogue-line is-speaker-" + speakerKey);
+        var meta = el("div", "act-dialogue-meta");
+        meta.appendChild(el("span", "act-dialogue-speaker", speakerName));
+        if (line.role) {
+          meta.appendChild(el("span", "act-dialogue-role", line.role));
+        }
+        item.appendChild(meta);
+        item.appendChild(el("div", "act-dialogue-text", line.text || ""));
+        dlg.appendChild(item);
+      }
+    });
+    section.appendChild(dlg);
+
+    if (cfg.outcome_text) {
+      section.appendChild(el("div", "act-dialogue-outcome", cfg.outcome_text));
+    }
+
+    body.appendChild(section);
+  }
+
+  function renderInteractiveDebrief(body, cfg) {
+    var rows = cfg.breakdown_rows || [];
+    var components = cfg.components || [];
+    var selections = {};
+    var submitted = false;
+    var allCorrect = false;
+
+    var container = el("section", "act-debrief-section");
+    body.appendChild(container);
+
+    function draw() {
+      container.innerHTML = "";
+      container.appendChild(el("h3", "act-debrief-heading", cfg.debrief_title || "Interactive Debrief: Match Each Moment"));
+      container.appendChild(
+        el(
+          "p",
+          "act-debrief-sub",
+          cfg.debrief_instructions ||
+            "Match each internal thought/moment from the dialogue with its Ethical Mindfulness component (Heedfulness, Mindfulness, or Awareness), then click Check Answers."
+        )
+      );
+
+      var wrap = el("div", "act-debrief-table-wrap");
+      var table = el("table", "act-debrief-table");
+      var thead = document.createElement("thead");
+      var headRow = document.createElement("tr");
+      headRow.appendChild(el("th", "", "Moment"));
+      headRow.appendChild(el("th", "", "Component"));
+      headRow.appendChild(el("th", "", "What it looks like"));
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      var tbody = document.createElement("tbody");
+      rows.forEach(function (row, idx) {
+        var rowId = row.id || "row_" + idx;
+        var chosen = selections[rowId] || "";
+        var isRowCorrect = submitted && chosen === row.component;
+        var isRowIncorrect = submitted && chosen !== row.component;
+
+        var tr = el(
+          "tr",
+          "act-debrief-row" + (isRowCorrect ? " is-correct" : "") + (isRowIncorrect ? " is-incorrect" : "")
+        );
+
+        tr.appendChild(el("td", "act-debrief-moment", row.moment || ""));
+
+        var compTd = document.createElement("td");
+        var pills = el("div", "act-debrief-pills");
+        components.forEach(function (comp) {
+          var btn = el("button", "act-debrief-pill" + (chosen === comp ? " is-selected" : ""), comp);
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", chosen === comp ? "true" : "false");
+          btn.disabled = allCorrect;
+          btn.addEventListener("click", function () {
+            if (allCorrect) return;
+            selections[rowId] = comp;
+            if (submitted) {
+              submitted = false;
+            }
+            draw();
+          });
+          pills.appendChild(btn);
+        });
+        compTd.appendChild(pills);
+        tr.appendChild(compTd);
+
+        var expTd = el("td", "act-debrief-explain");
+        if (!submitted) {
+          expTd.textContent = "Select a component and check answers.";
+        } else if (isRowCorrect) {
+          expTd.appendChild(el("div", "act-debrief-status is-ok", "✓ Correct (" + row.component + ")"));
+          expTd.appendChild(el("div", "", row.detail || ""));
+        } else {
+          expTd.appendChild(el("div", "act-debrief-status is-err", "✕ Not quite"));
+          expTd.appendChild(el("div", "", "Review Dilan's internal thought in the dialogue above and select another component."));
+        }
+        tr.appendChild(expTd);
+
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      container.appendChild(wrap);
+
+      var actions = el("div", "act-actions");
+      var allSelected = rows.every(function (row, idx) {
+        return Boolean(selections[row.id || "row_" + idx]);
+      });
+
+      var checkBtn = el("button", "act-btn act-btn--primary", allCorrect ? "Completed" : "Check Answers");
+      checkBtn.type = "button";
+      checkBtn.disabled = !allSelected || allCorrect;
+      checkBtn.addEventListener("click", function () {
+        submitted = true;
+        var correctCount = rows.filter(function (row, idx) {
+          return selections[row.id || "row_" + idx] === row.component;
+        }).length;
+        allCorrect = correctCount === rows.length;
+        if (allCorrect) {
+          notifyComplete(cfg, {
+            selections: selections,
+            score: correctCount,
+            total: rows.length,
+          });
+        }
+        draw();
+      });
+
+      var resetBtn = el("button", "act-btn act-btn--secondary", "Reset");
+      resetBtn.type = "button";
+      resetBtn.disabled = allCorrect;
+      resetBtn.addEventListener("click", function () {
+        selections = {};
+        submitted = false;
+        allCorrect = false;
+        draw();
+      });
+
+      actions.appendChild(checkBtn);
+      actions.appendChild(resetBtn);
+      container.appendChild(actions);
+
+      if (submitted) {
+        var correctCount = rows.filter(function (row, idx) {
+          return selections[row.id || "row_" + idx] === row.component;
+        }).length;
+        var summaryMsg = allCorrect
+          ? "Excellent! You matched all 3 Ethical Mindfulness components and completed the debrief."
+          : "You matched " + correctCount + " of " + rows.length + " correctly. Adjust the highlighted row(s) and click Check Answers.";
+        container.appendChild(
+          el("div", "act-summary " + (allCorrect ? "act-summary--ok" : "act-summary--err"), summaryMsg)
+        );
+      }
+    }
+
+    draw();
+  }
+
   function renderInteractiveDialogue(body, cfg) {
-    if (Array.isArray(cfg.breakdown_rows) && Array.isArray(cfg.components)) {
+    var hasDialogue = Array.isArray(cfg.dialogue_lines) && cfg.dialogue_lines.length > 0;
+    var hasDebrief = Array.isArray(cfg.breakdown_rows) && Array.isArray(cfg.components);
+
+    if (hasDialogue) {
+      renderDialogueTranscript(body, cfg);
+      if (hasDebrief) {
+        renderInteractiveDebrief(body, cfg);
+        return;
+      }
+    } else if (hasDebrief) {
       var bucketsCfg = Object.assign({}, cfg, {
         buckets: cfg.components,
         items: cfg.breakdown_rows.map(function (r, idx) {
@@ -1155,21 +1361,23 @@
       return;
     }
 
-    if (cfg.context) {
+    if (cfg.context && !hasDialogue) {
       var ctx = el("div", "act-callout");
       ctx.appendChild(el("div", "act-callout-label", "Context"));
       ctx.appendChild(document.createTextNode(cfg.context));
       body.appendChild(ctx);
     }
 
-    var dlg = el("div", "act-dialogue");
-    (cfg.dialogue_lines || []).forEach(function (line) {
-      var item = el("div", "act-dialogue-line");
-      item.appendChild(el("span", "act-dialogue-speaker", (line.speaker || "Speaker") + ":"));
-      item.appendChild(document.createTextNode(line.text || ""));
-      dlg.appendChild(item);
-    });
-    body.appendChild(dlg);
+    if (!hasDialogue) {
+      var dlg = el("div", "act-dialogue");
+      (cfg.dialogue_lines || []).forEach(function (line) {
+        var item = el("div", "act-dialogue-line");
+        item.appendChild(el("span", "act-dialogue-speaker", (line.speaker || "Speaker") + ":"));
+        item.appendChild(document.createTextNode(line.text || ""));
+        dlg.appendChild(item);
+      });
+      body.appendChild(dlg);
+    }
 
     var completed = false;
     var actions = el("div", "act-actions");

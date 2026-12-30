@@ -274,7 +274,7 @@ export function detectActivityRendererType(activity) {
   const resolvedId = idOf(activity);
   if (
     normalizedType === "video"
-    && (playableVideoUrlOf(activity) || resolvedId === "video_06_01" || resolvedId === "video_03_01")
+    && (playableVideoUrlOf(activity) || resolvedId === "video_06_01")
   ) {
     return "video";
   }
@@ -435,7 +435,7 @@ export function isActivityDataComplete(activity) {
   if (rendererType === "video") {
     return Boolean(
       playableVideoUrlOf(activity)
-      || ((idOf(activity) === "video_06_01" || idOf(activity) === "video_03_01") && activity.description),
+      || (idOf(activity) === "video_06_01" && activity.description),
     );
   }
   if (rendererType === "sequence_ordering") {

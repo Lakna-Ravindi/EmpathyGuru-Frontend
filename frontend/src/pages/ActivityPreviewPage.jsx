@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Maximize2, Minimize2 } from "lucide-react";
 import LanguageSelector from "../components/common/LanguageSelector";
 import { getSkill, getSkills } from "../api/contentApi";
 import progressApi from "../api/progressApi";
@@ -14,9 +14,12 @@ import {
 } from "../utils/activityPreview";
 import {
   detectActivityRendererType,
+  getVideoContentFormat,
   isActivityDataComplete,
   resolveContentActivityFromSkill,
 } from "../utils/embeddedActivityMeta";
+import { isHtmlIframeActivity } from "../components/chat/popupTemplates";
+import { useElementFullscreen } from "../hooks/useElementFullscreen";
 
 export default function ActivityPreviewPage() {
   const { t } = useTranslation();
@@ -37,6 +40,12 @@ export default function ActivityPreviewPage() {
   const [isCompleted, setIsCompleted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const previewCardRef = useRef(null);
+  const { isFullscreen, isFallbackFullscreen, toggleFullscreen } =
+    useElementFullscreen(previewCardRef);
+  const canFullscreen =
+    isHtmlIframeActivity(activity) ||
+    (rendererType === "video" && getVideoContentFormat(activity) === "html");
   const [savedReflection, setSavedReflection] = useState("");
   const [quizScore, setQuizScore] = useState(null);
 
@@ -286,8 +295,8 @@ export default function ActivityPreviewPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-3 py-5 sm:px-6 sm:py-8 font-sans">
-      <div className="mx-auto max-w-4xl space-y-4">
+    <div className="min-h-screen bg-slate-50 px-3 py-4 sm:px-6 sm:py-6 font-sans">
+      <div className="mx-auto max-w-7xl space-y-4">
         <div className="flex items-center justify-between gap-3">
           <button
             type="button"
@@ -303,15 +312,40 @@ export default function ActivityPreviewPage() {
           </div>
         </div>
 
-        <div className="flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+        <div
+          ref={previewCardRef}
+          className={[
+            "flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden",
+            isFullscreen ? "activity-preview-card--fullscreen" : "",
+            isFallbackFullscreen ? "is-fullscreen-fallback" : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
           <PreviewPopupHeader
             activity={activity}
             isLoading={isLoading}
             isCompleted={isCompleted}
             headingAs="h1"
+            actions={
+              canFullscreen ? (
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    aria-pressed={isFullscreen}
+                    aria-label={isFullscreen ? "Exit Full Screen" : "Full Screen"}
+                    title={isFullscreen ? "Exit Full Screen" : "Full Screen"}
+                    className="rounded-lg p-1.5 text-gray-500 hover:bg-white/80 hover:text-gray-800 transition-colors"
+                  >
+                    {isFullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+                  </button>
+                </div>
+              ) : null
+            }
           />
 
-          <div className="px-4 py-4 sm:px-6 sm:py-5 space-y-4">
+          <div className="flex-1 min-h-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 space-y-4">
             <ActivityRunner
               key={resolvedId || "preview"}
               activity={activity}

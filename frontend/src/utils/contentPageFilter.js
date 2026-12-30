@@ -111,9 +111,6 @@ const questionIdOf = (question) =>
 
 export function isHiddenContentItem(item) {
   const id = itemIdOf(item);
-  if (id === "reflection_02_05") {
-    return false;
-  }
   if (item && typeof item === "object") {
     const category = String(item.category || item.item_type || item.type || "").toLowerCase();
     if (HIDDEN_CONTENT_CATEGORIES.has(category)) {
@@ -204,7 +201,7 @@ function filterObjective(objective) {
     next.quiz = filterQuizItem(next.quiz);
   }
 
-  if (next.reflection && itemIdOf(next.reflection) !== "reflection_02_05") {
+  if (next.reflection) {
     next.reflection = null;
   }
 
