@@ -1,11 +1,26 @@
 // src/utils/authSession.js
 // The one place that starts and ends a signed-in session in this browser tab.
 // The token itself lives only in authStore, which persists to sessionStorage.
-import { useAuthStore } from "../store/authStore.js";
+import { getTokenLifetimeMs, useAuthStore } from "../store/authStore.js";
 import { useChatStore } from "../store/chatStore.js";
 import { PREVIEW_STORAGE_PREFIX } from "./activityPreview.js";
 
 export const LOGIN_PATH = "/login";
+export const REFRESH_LEAD_MS = 5 * 60 * 1000;
+export const REFRESH_RETRY_COOLDOWN_MS = 30 * 1000;
+export const MIN_REFRESH_INTERVAL_MS = 60 * 1000;
+
+let lastActivityAt = 0;
+let nextRefreshAllowedAt = 0;
+let refreshPromise = null;
+
+export function recordSessionActivity(now = Date.now()) {
+  lastActivityAt = now;
+}
+
+export function getLastActivityAt() {
+  return lastActivityAt;
+}
 
 const AUTH_KEYS = ["auth-storage", "chat-storage", "token", "access_token"];
 const STUDENT_DATA_PREFIXES = [
@@ -48,6 +63,7 @@ export function getAccessToken() {
 
 /** Remove the signed-in user's data from memory and from storage. */
 export function clearSessionData() {
+  nextRefreshAllowedAt = 0;
   useChatStore.getState().clearMessages();
   useAuthStore.getState().clearAuth();
   // After the stores, because resetting a store writes its empty state back.
@@ -57,10 +73,55 @@ export function clearSessionData() {
 
 export function startSession(user, token) {
   clearSessionData();
+  lastActivityAt = Date.now();
+  nextRefreshAllowedAt = 0;
   useAuthStore.getState().setAuth(user, token);
   if (user?.student_id) {
     useChatStore.getState().setStudentId(user.student_id);
   }
+}
+
+/**
+ * Refresh the active session token in-place without clearing chat or form state.
+ * Only refreshes when the token is within `leadMs` of expiry, can still be
+ * extended (lifetime > leadMs), is outside any retry cooldown, and the user
+ * has been active within `leadMs`. Deduplicates concurrent refresh calls.
+ */
+export async function refreshSessionIfActive(
+  refreshFn,
+  { now = Date.now(), leadMs = REFRESH_LEAD_MS } = {}
+) {
+  const { token, expiresAt } = useAuthStore.getState();
+  if (!token || !expiresAt || now >= expiresAt) return false;
+  const lifetimeMs = getTokenLifetimeMs(token);
+  if (lifetimeMs !== null && lifetimeMs <= leadMs) return false;
+  if (now < nextRefreshAllowedAt) return false;
+  if (expiresAt - now > leadMs) return false;
+  if (now - lastActivityAt > leadMs) return false;
+
+  if (refreshPromise) return refreshPromise;
+
+  const tokenAtStart = token;
+  refreshPromise = (async () => {
+    try {
+      const data = await refreshFn();
+      const nextToken = data?.access_token;
+      if (!nextToken || getAccessToken() !== tokenAtStart) {
+        nextRefreshAllowedAt = now + REFRESH_RETRY_COOLDOWN_MS;
+        return false;
+      }
+      nextRefreshAllowedAt = now + MIN_REFRESH_INTERVAL_MS;
+      useAuthStore.getState().setToken(nextToken);
+      return true;
+    } catch {
+      nextRefreshAllowedAt = now + REFRESH_RETRY_COOLDOWN_MS;
+      return false;
+    } finally {
+      refreshPromise = null;
+    }
+  })();
+
+  return refreshPromise;
 }
 
 /**

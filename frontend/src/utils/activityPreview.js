@@ -1,7 +1,6 @@
 import { GENERATED_ACTIVITY_HTML_PATHS } from "./generatedActivityHtmlMap.js";
 
 export const SKILL8_HTML_ACTIVITY_IDS = new Set([
-  "Video-Based_Activity_02_01",
   "Video-Based_Activity_03_01",
   "activity_03_03",
   "activity_04_01",

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertCircle, Check, CheckCircle2, RotateCcw } from "lucide-react";
 import { ambientSoundManager } from "../../theme/ambientSoundManager";
@@ -247,6 +247,91 @@ export default function ActivityRunner({
       setCompletedFeedback(`Great work! You've finished watching "${title}".`);
     }
   };
+
+  const htmlVideoIframeRef = useRef(null);
+  const handleVideoEndedRef = useRef(handleVideoEnded);
+  handleVideoEndedRef.current = handleVideoEnded;
+
+  const isHtmlVideo = rendererType === "video" && getVideoContentFormat(activity) === "html";
+  useEffect(() => {
+    if (!isHtmlVideo) return undefined;
+    const iframe = htmlVideoIframeRef.current;
+    if (!iframe) return undefined;
+
+    const boundVideos = new WeakSet();
+    const boundDispatchers = new WeakSet();
+    const cleanups = [];
+
+    const bindDoc = (doc) => {
+      if (!doc) return;
+      const attachVideos = () => {
+        for (const video of doc.querySelectorAll("video")) {
+          if (boundVideos.has(video)) continue;
+          boundVideos.add(video);
+          const onPlay = () => ambientSoundManager.suspendForVideo(videoSourceId);
+          const onEnded = () => handleVideoEndedRef.current?.();
+          video.addEventListener("play", onPlay);
+          video.addEventListener("ended", onEnded);
+          cleanups.push(() => {
+            video.removeEventListener("play", onPlay);
+            video.removeEventListener("ended", onEnded);
+          });
+        }
+        for (const nested of doc.querySelectorAll("iframe")) {
+          try {
+            if (nested.contentDocument?.body) bindDoc(nested.contentDocument);
+          } catch {
+            // ignore cross-origin nested frames
+          }
+        }
+      };
+
+      const win = doc.defaultView;
+      const dispatcher = win?.H5P?.externalDispatcher;
+      if (dispatcher && typeof dispatcher.on === "function" && !boundDispatchers.has(dispatcher)) {
+        boundDispatchers.add(dispatcher);
+        const onXapi = (event) => {
+          const verb = event?.getVerb?.();
+          const completed = verb === "completed" || event?.data?.statement?.result?.completion === true;
+          if (completed) handleVideoEndedRef.current?.();
+        };
+        dispatcher.on("xAPI", onXapi);
+        if (typeof dispatcher.off === "function") {
+          cleanups.push(() => dispatcher.off("xAPI", onXapi));
+        }
+      }
+
+      attachVideos();
+      if (doc.body && typeof MutationObserver !== "undefined") {
+        const observer = new MutationObserver(attachVideos);
+        observer.observe(doc.body, { childList: true, subtree: true });
+        cleanups.push(() => observer.disconnect());
+      }
+    };
+
+    const onIframeLoad = () => {
+      try {
+        if (iframe.contentDocument?.body) bindDoc(iframe.contentDocument);
+      } catch {
+        // ignore cross-origin iframe
+      }
+    };
+
+    iframe.addEventListener("load", onIframeLoad);
+    onIframeLoad();
+
+    return () => {
+      iframe.removeEventListener("load", onIframeLoad);
+      while (cleanups.length > 0) {
+        try {
+          cleanups.pop()();
+        } catch {
+          // ignore cleanup errors
+        }
+      }
+      ambientSoundManager.resumeAfterVideo(videoSourceId);
+    };
+  }, [isHtmlVideo, videoSourceId]);
 
   const handleNativeSubmit = async (event) => {
     event?.preventDefault();
@@ -907,7 +992,10 @@ export default function ActivityRunner({
                 videoFormat === "html" ? (
                   <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-black">
                     <iframe
-                      ref={fitIframeToContent}
+                      ref={(node) => {
+                        htmlVideoIframeRef.current = node;
+                        return fitIframeToContent(node);
+                      }}
                       src={videoUrl}
                       title={title}
                       className="block w-full h-[clamp(360px,62vh,680px)] border-0"

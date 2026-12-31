@@ -14,7 +14,6 @@ import {
   getSkill8PostVideoRecommendations,
 } from "../utils/skill8VideoRecommendations";
 import {
-  SKILL_2_REEL_ACTIVITY_ID,
   SKILL_2_REEL_VIDEO_ID,
   getSkill2PostVideoRecommendations,
 } from "../utils/skill2VideoRecommendations";
@@ -453,11 +452,7 @@ function Skill8Detail({ detail, progress, justCompletedVideoId, onComplete, onOp
             && !isPersonalPractice(a)
             && !(isSkill01 && idOf(a) === SKILL_1_BODYMAP_ID)
             && !(isSkill06 && idOf(a) === SKILL_6_NAIKAN_ACTIVITY_ID)
-            && !(isSkill08 && a?.activity_type === "videobased_activity")
-            && !(
-              skillId === "skill_02"
-              && idOf(a) === SKILL_2_REEL_ACTIVITY_ID
-            ),
+            && !(isSkill08 && a?.activity_type === "videobased_activity"),
         );
         const groundingActivities = [
           ...activities.filter((a) => a?.optional || isGroundingCategory(a) || isPersonalPractice(a)),

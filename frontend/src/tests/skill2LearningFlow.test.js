@@ -16,7 +16,7 @@ import { getSkill2PostVideoRecommendations } from "../utils/skill2VideoRecommend
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const contentSkillsPath = path.resolve(
   __dirname,
-  "../../../../New-Empathy-Project/Empathy-project New/output/content_skills.json",
+  "../../../../EmpathyGuru-Backend/Empathy-project New/output/content_skills.json",
 );
 
 function loadSkill2() {
@@ -88,29 +88,18 @@ test("getSkill2PostVideoRecommendations gates activity and reflection behind vid
   );
 });
 
-test("Pause Before You Post reel (video_02_01) gates Video-Based_Activity_02_01 drag-and-drop questions", () => {
+test("Pause Before You Post reel (video_02_01) is required in obj_02_01 without removed Video-Based_Activity_02_01", () => {
   const skill2 = loadSkill2();
   const obj1 = skill2.objectives.find((o) => o.objective_id === "obj_02_01");
   assert.ok(obj1);
 
   const reel = obj1.videos.find((v) => v.item_id === "video_02_01");
   assert.equal(reel?.title, "Pause Before You Post");
+  assert.equal(reel?.required, true);
+  assert.deepEqual(obj1.required_items, ["video_02_01"]);
 
   const reelAct = obj1.activities.find((a) => a.item_id === "Video-Based_Activity_02_01");
-  assert.ok(reelAct);
-  assert.equal(reelAct.requires_video, "video_02_01");
-  assert.equal(reelAct.rendering_method, "html");
-  assert.equal(reelAct.content_path, "/activities/skill_02/Video-Based_Activity_02_01.html");
-  assert.equal(detectActivityRendererType(reelAct), "interactive_html");
-  assert.equal(isActivityDataComplete(reelAct), true);
-
-  const beforeReel = getSkill2PostVideoRecommendations({
-    skillId: "skill_02",
-    videoId: "video_02_01",
-    completedItemIds: [],
-    activities: obj1.activities,
-  });
-  assert.deepEqual(beforeReel, []);
+  assert.equal(reelAct, undefined);
 
   const afterReel = getSkill2PostVideoRecommendations({
     skillId: "skill_02",
@@ -118,10 +107,7 @@ test("Pause Before You Post reel (video_02_01) gates Video-Based_Activity_02_01 
     completedItemIds: ["video_02_01"],
     activities: obj1.activities,
   });
-  assert.deepEqual(
-    afterReel.map((r) => [r.activityId, r.itemType, r.typeLabel]),
-    [["Video-Based_Activity_02_01", "activity", "Video-Based Activity"]],
-  );
+  assert.deepEqual(afterReel, []);
 });
 
 test("obj_02_03 includes Catch the Wandering Mind scenario drag-and-drop activity with valid HTML config", () => {

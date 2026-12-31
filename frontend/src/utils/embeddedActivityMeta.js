@@ -97,10 +97,8 @@ export const normalizeEmbeddedActivity = (item) => {
   }
 
   // Normalize statement + components sorting activities (e.g. Beneficial vs Harmful Mental States)
-  const itemId = idOf(next);
   if (
-    itemId !== "Video-Based_Activity_02_01"
-    && Array.isArray(next.components) && next.components.length > 0
+    Array.isArray(next.components) && next.components.length > 0
     && Array.isArray(next.statements) && next.statements.length > 0
     && next.statements.some((s) => s?.correct_component)
     && !Array.isArray(next.buckets)
@@ -299,7 +297,7 @@ export function detectActivityRendererType(activity) {
     return "interactive_html";
   }
 
-  if (resolvedId === "Activity_08_02" || resolvedId === "Video-Based_Activity_02_01") {
+  if (resolvedId === "Activity_08_02") {
     return "compassion_drag_drop";
   }
 

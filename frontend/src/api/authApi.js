@@ -73,6 +73,13 @@ export const updateProfile = async (payload) => {
   return response.data;
 };
  
+// Refresh active session token
+export const refreshSession = async () => {
+  const response = await api.post(ENDPOINTS.REFRESH, {});
+  // response.data = { access_token }
+  return response.data;
+};
+
 // Logout
 export const logoutUser = async () => {
   try {
@@ -124,6 +131,13 @@ export const updateProfile = async (payload) => {
   return response.data;
 };
  
+// Refresh active session token
+export const refreshSession = async () => {
+  const response = await api.post(ENDPOINTS.REFRESH, {});
+  // response.data = { access_token }
+  return response.data;
+};
+
 // Logout
 export const logoutUser = async () => {
   try {

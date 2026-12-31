@@ -12,7 +12,6 @@ export const GENERATED_ACTIVITY_HTML_PATHS = {
   "activity_01_06_tools_choice": "/activities/skill_01/activity_01_06_tools_choice.html",
   "grounding_01_06_palms": "/activities/skill_01/grounding_01_06_palms.html",
   "activity_02_05_moment_handled_differently": "/activities/skill_02/activity_02_05_moment_handled_differently.html",
-  "Video-Based_Activity_02_01": "/activities/skill_02/Video-Based_Activity_02_01.html",
   "activity_02_03_sorting": "/activities/skill_02/activity_02_03_sorting.html",
   "activity_02_06_pause_remember_notice": "/activities/skill_02/activity_02_06_pause_remember_notice.html",
   "activity_02_07_bring_attention_back": "/activities/skill_02/activity_02_07_bring_attention_back.html",

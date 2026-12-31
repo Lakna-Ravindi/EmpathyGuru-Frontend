@@ -1,6 +1,6 @@
 // src/utils/axiosInstance.js
 import axios from "axios";
-import { getAccessToken, handleAuthFailure } from "./authSession.js";
+import { getAccessToken, handleAuthFailure, recordSessionActivity } from "./authSession.js";
 
 const api = axios.create({
   baseURL: import.meta.env?.VITE_API_BASE_URL || "http://localhost:5000",
@@ -12,6 +12,9 @@ api.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
     config.authToken = token;
+    if (!(config.url || "").includes("/auth/refresh")) {
+      recordSessionActivity();
+    }
   }
   try {
     const lang = localStorage.getItem("app-language");

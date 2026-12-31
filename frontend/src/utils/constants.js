@@ -7,6 +7,7 @@ export const ENDPOINTS = {
   REGISTER_VALIDATE:  '/api/auth/register/validate',   // NEW: checks details, saves nothing
   REGISTER_COMPLETE:  '/api/auth/register/complete',   // NEW: registration + both tests, saved together
   LOGOUT:             '/api/auth/logout',
+  REFRESH:            '/api/auth/refresh',
   ME:                 '/api/auth/me', 
 
   // Assessment

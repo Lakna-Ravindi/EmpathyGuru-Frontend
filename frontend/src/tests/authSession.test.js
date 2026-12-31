@@ -36,7 +36,8 @@ for (const [name, value] of Object.entries({
 const { useAuthStore } = await import("../store/authStore.js");
 const { useChatStore } = await import("../store/chatStore.js");
 const {
-  endSession, getAccessToken, handleAuthFailure, removeLegacyLocalStorage, startSession,
+  endSession, getAccessToken, handleAuthFailure, recordSessionActivity,
+  refreshSessionIfActive, removeLegacyLocalStorage, startSession,
 } = await import("../utils/authSession.js");
 const { default: api } = await import("../utils/axiosInstance.js");
 const { getOverallProgress } = await import("../api/progressApi.js");
@@ -195,4 +196,100 @@ test("no source file keeps login or chat data in localStorage", () => {
       file,
     );
   }
+});
+
+test("refreshSessionIfActive refreshes active sessions in-place without clearing chat", async () => {
+  const initialToken = makeToken("ana", 1800);
+  const refreshedToken = makeToken("ana-refreshed", 1800);
+  startSession(student, initialToken);
+  useChatStore.getState().addMessage({ id: 2, role: "user", content: "draft work" });
+
+  const expiresAt = useAuthStore.getState().expiresAt;
+  const insideLeadNow = expiresAt - 2 * 60 * 1000;
+  recordSessionActivity(insideLeadNow - 30 * 1000);
+
+  let calls = 0;
+  const refreshFn = async () => {
+    calls += 1;
+    return { access_token: refreshedToken };
+  };
+
+  const [first, second] = await Promise.all([
+    refreshSessionIfActive(refreshFn, { now: insideLeadNow }),
+    refreshSessionIfActive(refreshFn, { now: insideLeadNow }),
+  ]);
+
+  assert.equal(first, true);
+  assert.equal(second, true);
+  assert.equal(calls, 1);
+  assert.equal(getAccessToken(), refreshedToken);
+  assert.equal(useChatStore.getState().messages.length, 2);
+});
+
+test("refreshSessionIfActive skips refresh when user is idle or outside refresh window", async () => {
+  startSession(student, makeToken("ana", 1800));
+  const expiresAt = useAuthStore.getState().expiresAt;
+
+  let calls = 0;
+  const refreshFn = async () => {
+    calls += 1;
+    return { access_token: makeToken("unused", 1800) };
+  };
+
+  // Outside refresh lead window (10 minutes left)
+  const outsideLeadNow = expiresAt - 10 * 60 * 1000;
+  recordSessionActivity(outsideLeadNow);
+  assert.equal(await refreshSessionIfActive(refreshFn, { now: outsideLeadNow }), false);
+
+  // Inside refresh lead window, but idle for 10 minutes (> 5-minute lead)
+  const insideLeadNow = expiresAt - 2 * 60 * 1000;
+  recordSessionActivity(insideLeadNow - 10 * 60 * 1000);
+  assert.equal(await refreshSessionIfActive(refreshFn, { now: insideLeadNow }), false);
+  assert.equal(calls, 0);
+});
+
+test("refreshSessionIfActive avoids tight retry loops on temporary network errors and caps at absolute expiry", async () => {
+  // 1. Temporary network error triggers cooldown without logging out
+  const token = makeToken("ana", 1800);
+  startSession(student, token);
+  const expiresAt = useAuthStore.getState().expiresAt;
+  const t0 = expiresAt - 2 * 60 * 1000;
+  recordSessionActivity(t0);
+
+  let calls = 0;
+  const failingRefresh = async () => {
+    calls += 1;
+    throw new Error("Network Error");
+  };
+
+  assert.equal(await refreshSessionIfActive(failingRefresh, { now: t0 }), false);
+  assert.equal(getAccessToken(), token); // Not logged out
+  // Immediate retry 1 second later is suppressed by cooldown
+  recordSessionActivity(t0 + 1000);
+  assert.equal(await refreshSessionIfActive(failingRefresh, { now: t0 + 1000 }), false);
+  assert.equal(calls, 1);
+
+  // After 30s cooldown, retry is allowed and succeeds
+  const nextToken = makeToken("ana-2", 1800);
+  recordSessionActivity(t0 + 31_000);
+  assert.equal(
+    await refreshSessionIfActive(async () => ({ access_token: nextToken }), { now: t0 + 31_000 }),
+    true,
+  );
+  assert.equal(getAccessToken(), nextToken);
+
+  // 2. Token capped at <= 5 min (near 8h absolute expiry) does not loop
+  const cappedToken = makeToken("ana-capped", 240);
+  startSession(student, cappedToken);
+  const cappedNow = useAuthStore.getState().expiresAt - 120 * 1000;
+  recordSessionActivity(cappedNow);
+  let cappedCalls = 0;
+  assert.equal(
+    await refreshSessionIfActive(async () => {
+      cappedCalls += 1;
+      return { access_token: makeToken("unused", 240) };
+    }, { now: cappedNow }),
+    false,
+  );
+  assert.equal(cappedCalls, 0);
 });
