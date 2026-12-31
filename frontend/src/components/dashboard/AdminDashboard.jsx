@@ -1,120 +1,124 @@
 // src/components/dashboard/AdminDashboard.jsx
 import { useCallback, useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { AlertCircle, CheckCircle2, Clock, RefreshCw, ShieldAlert } from "lucide-react";
-import { getSafetyCases, resolveSafetyRestriction } from "../../api/chatApi";
+import { Link } from "react-router-dom";
+import {
+  Users,
+  UserCheck,
+  UserCog,
+  ShieldAlert,
+  Clock,
+  ClipboardCheck,
+  RefreshCw,
+  ArrowRight,
+  BookOpen,
+  MessageSquare,
+} from "lucide-react";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+} from "recharts";
+import { getAdminOverview } from "../../api/adminApi";
 import { useAuthStore } from "../../store/authStore";
 import "./Dashboard.css";
 
-function formatDateTime(value) {
-  if (!value) return "—";
-  try {
-    return new Date(value).toLocaleString();
-  } catch {
-    return String(value);
-  }
-}
+function StatCard({ icon: Icon, label, value, tone = "indigo", to }) {
+  const toneMap = {
+    indigo: "bg-indigo-50 text-indigo-600",
+    emerald: "bg-emerald-50 text-emerald-600",
+    purple: "bg-purple-50 text-purple-600",
+    amber: "bg-amber-50 text-amber-700",
+    rose: "bg-rose-50 text-rose-600",
+    sky: "bg-sky-50 text-sky-600",
+  };
 
-function getResolutionBlocker(c, t) {
-  if (c.restriction_active) return t("dashboard.admin.blockerActive");
-  if (c.screening_required || !c.screening_completed) {
-    return t("dashboard.admin.blockerScreening");
-  }
-  if (c.last_screening_tier === "red") {
-    return t("dashboard.admin.blockerRed");
-  }
-  if (c.authorisation_status !== "pending") {
-    return t("dashboard.admin.blockerStatus", { status: c.authorisation_status });
-  }
-  return null;
+  const content = (
+    <div className="dashboard-card p-4 flex items-center gap-3.5 transition-transform hover:-translate-y-0.5">
+      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${toneMap[tone] || toneMap.indigo}`}>
+        <Icon size={20} />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-medium text-[var(--app-text-muted)] truncate">{label}</p>
+        <p className="text-2xl font-bold text-[var(--app-text)] mt-0.5">{value ?? 0}</p>
+      </div>
+    </div>
+  );
+
+  return to ? <Link to={to} className="block">{content}</Link> : content;
 }
 
 export default function AdminDashboard() {
-  const { t } = useTranslation();
   const user = useAuthStore((state) => state.user);
-  const [cases, setCases] = useState([]);
-  const [contactsConfigured, setContactsConfigured] = useState(true);
-  const [includeResolved, setIncludeResolved] = useState(false);
+  const [overview, setOverview] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [notesByStudent, setNotesByStudent] = useState({});
-  const [resolvingId, setResolvingId] = useState(null);
-  const [actionMessage, setActionMessage] = useState("");
 
-  const loadCases = useCallback(async () => {
+  const loadOverview = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      const data = await getSafetyCases(includeResolved);
-      setCases(Array.isArray(data?.cases) ? data.cases : []);
-      setContactsConfigured(data?.counsellor_contacts_configured !== false);
+      const data = await getAdminOverview();
+      setOverview(data);
     } catch (err) {
-      setError(err?.response?.data?.error || t("dashboard.admin.loadError"));
+      setError(err?.response?.data?.error || "Could not load admin dashboard overview.");
     } finally {
       setLoading(false);
     }
-  }, [includeResolved, t]);
+  }, []);
 
   useEffect(() => {
-    loadCases();
-  }, [loadCases]);
+    loadOverview();
+  }, [loadOverview]);
 
-  const handleResolve = async (studentId) => {
-    setResolvingId(studentId);
-    setError("");
-    setActionMessage("");
-    try {
-      const notes = notesByStudent[studentId] || "";
-      await resolveSafetyRestriction(studentId, notes);
-      setActionMessage(t("dashboard.admin.resolveSuccess", { studentId }));
-      await loadCases();
-    } catch (err) {
-      setError(err?.response?.data?.error || t("dashboard.admin.resolveError"));
-    } finally {
-      setResolvingId(null);
-    }
-  };
+  const users = overview?.users || {};
+  const safety = overview?.safety || {};
+  const evaluations = overview?.evaluations || {};
+  const learning = overview?.learning || {};
+
+  const evalChartData =
+    evaluations.reviewed_interactions > 0
+      ? [
+          {
+            metric: "Skill Selection",
+            rate: evaluations.correct_skill_selection_rate ?? 0,
+          },
+          {
+            metric: "Emotion Match",
+            rate: evaluations.activity_emotion_match_rate ?? 0,
+          },
+          {
+            metric: "Educational Align",
+            rate: evaluations.educational_alignment_rate ?? 0,
+          },
+        ]
+      : [];
 
   return (
-    <div className="admin-dashboard dashboard-page p-4 md:p-6 space-y-5">
-      <header className="admin-dashboard__header dashboard-header flex flex-wrap items-center justify-between gap-4">
+    <div className="admin-dashboard dashboard-page p-4 md:p-6 space-y-6">
+      <header className="dashboard-header flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="dashboard-eyebrow">{t("dashboard.admin.eyebrow")}</p>
-          <h1 className="text-2xl font-bold text-gray-800">{t("dashboard.admin.welcome", { username: user?.username })}</h1>
+          <p className="dashboard-eyebrow">Platform Administration</p>
+          <h1 className="text-2xl font-bold text-[var(--app-text)]">
+            Welcome back, {user?.name || user?.username || "Administrator"}
+          </h1>
           <p className="dashboard-subtitle">
-            {t("dashboard.admin.subtitle")}
+            Monitor student safety, user accounts, learning progress, and evaluation quality.
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <label className="inline-flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={includeResolved}
-              onChange={(e) => setIncludeResolved(e.target.checked)}
-              className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
-            />
-            {t("dashboard.admin.showResolved")}
-          </label>
-          <button
-            type="button"
-            onClick={loadCases}
-            disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
-          >
-            <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
-            {t("common.refresh")}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={loadOverview}
+          disabled={loading}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-card,#ffffff)] px-3.5 py-2 text-sm font-medium text-[var(--app-text)] hover:bg-[var(--app-surface-soft)] disabled:opacity-50"
+        >
+          <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
+          Refresh
+        </button>
       </header>
-
-      {!contactsConfigured && (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 flex items-start gap-2.5" role="alert">
-          <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-700" />
-          <div>
-            <strong>{t("dashboard.admin.contactsMissingTitle")}</strong> {t("dashboard.admin.contactsMissingBody")}
-          </div>
-        </div>
-      )}
 
       {error && (
         <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
@@ -122,158 +126,152 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {actionMessage && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 flex items-center gap-2">
-          <CheckCircle2 size={18} className="shrink-0" />
-          <span>{actionMessage}</span>
-        </div>
-      )}
-
-      {loading && cases.length === 0 ? (
-        <div className="dashboard-card p-6 text-sm text-gray-500">{t("dashboard.admin.loadingCases")}</div>
-      ) : cases.length === 0 ? (
-        <div className="dashboard-card p-6 text-sm text-gray-600">
-          {t("dashboard.admin.emptyCases")}
+      {loading && !overview ? (
+        <div className="dashboard-card p-6 text-sm text-[var(--app-text-muted)]">
+          Loading platform statistics...
         </div>
       ) : (
-        <div className="space-y-4">
-          {cases.map((c) => {
-            const blocker = getResolutionBlocker(c, t);
-            return (
-              <section
-                key={c.student_id}
-                className="dashboard-card p-5 space-y-4 border border-gray-200/80 bg-white rounded-2xl shadow-sm"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <ShieldAlert size={18} className="text-indigo-600" />
-                      <h2 className="text-base font-bold text-gray-900">
-                        {c.username ? `${c.username} (${c.student_id})` : c.student_id}
-                      </h2>
-                    </div>
-                    <p className="text-xs text-gray-500 mt-1">
-                      {t("dashboard.admin.activeRedFlags")} <strong>{c.qualifying_event_count}</strong> ·
-                      {t("dashboard.admin.screeningCompleted")} <strong>{c.screening_completed ? t("common.yes") : t("common.no")}</strong>
-                      {c.last_screening_tier ? ` ${t("dashboard.admin.tierLabel", { tier: c.last_screening_tier })}` : ""}
-                    </p>
-                  </div>
+        <>
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <StatCard
+              icon={Users}
+              label="Total Registered Students"
+              value={users.total_students}
+              tone="indigo"
+              to="/admin/users"
+            />
+            <StatCard
+              icon={UserCheck}
+              label="Active Students"
+              value={users.active_students}
+              tone="emerald"
+              to="/admin/users"
+            />
+            <StatCard
+              icon={UserCog}
+              label="Total Administrators"
+              value={users.total_admins}
+              tone="purple"
+              to="/admin/admins"
+            />
+            <StatCard
+              icon={ShieldAlert}
+              label="Restricted Students"
+              value={users.restricted_students}
+              tone="rose"
+              to="/admin/safety"
+            />
+            <StatCard
+              icon={Clock}
+              label="Pending Safety Cases"
+              value={safety.pending_cases}
+              tone="amber"
+              to="/admin/safety"
+            />
+            <StatCard
+              icon={ClipboardCheck}
+              label="Completed Evaluations"
+              value={evaluations.reviewed_interactions}
+              tone="sky"
+              to="/admin/evaluations"
+            />
+          </section>
 
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-                      c.restriction_active
-                        ? "bg-amber-100 text-amber-800"
-                        : c.authorisation_status === "pending"
-                        ? "bg-indigo-100 text-indigo-800"
-                        : c.authorisation_status === "approved"
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-gray-100 text-gray-700"
-                    }`}
-                  >
-                    <Clock size={13} />
-                    {c.restriction_active
-                      ? t("dashboard.admin.status24h")
-                      : c.screening_required
-                      ? t("dashboard.admin.statusScreening")
-                      : c.authorisation_status === "pending"
-                      ? t("dashboard.admin.statusPending")
-                      : c.authorisation_status === "approved"
-                      ? t("dashboard.admin.statusApproved")
-                      : t("dashboard.admin.statusMonitoring")}
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="dashboard-card p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-base font-bold text-[var(--app-text)]">Learning Activity & Progress</h2>
+                  <p className="text-xs text-[var(--app-text-muted)]">
+                    Live database metrics across student learning records
+                  </p>
+                </div>
+                <BookOpen size={18} className="text-indigo-600" />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-xl bg-[var(--app-surface-soft)] p-3.5">
+                  <span className="text-xs text-[var(--app-text-muted)] block">Total Interactions</span>
+                  <span className="text-xl font-bold text-[var(--app-text)]">
+                    {learning.total_interactions ?? 0}
                   </span>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-gray-50 rounded-xl p-3">
-                  <div>
-                    <span className="text-gray-500 block">{t("dashboard.admin.restrictionStarted")}</span>
-                    <span className="font-medium text-gray-800">{formatDateTime(c.restriction_started_at)}</span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500 block">{t("dashboard.admin.restrictionExpires")}</span>
-                    <span className="font-medium text-gray-800">{formatDateTime(c.restriction_expires_at)}</span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500 block">{t("dashboard.admin.resolvedAt")}</span>
-                    <span className="font-medium text-gray-800">{formatDateTime(c.resolved_at)}</span>
-                  </div>
+                <div className="rounded-xl bg-[var(--app-surface-soft)] p-3.5">
+                  <span className="text-xs text-[var(--app-text-muted)] block">Conversations</span>
+                  <span className="text-xl font-bold text-[var(--app-text)]">
+                    {learning.total_conversations ?? 0}
+                  </span>
                 </div>
+                <div className="rounded-xl bg-[var(--app-surface-soft)] p-3.5">
+                  <span className="text-xs text-[var(--app-text-muted)] block">Completed Skills</span>
+                  <span className="text-xl font-bold text-[var(--app-text)]">
+                    {learning.completed_skills_count ?? 0}
+                  </span>
+                </div>
+                <div className="rounded-xl bg-[var(--app-surface-soft)] p-3.5">
+                  <span className="text-xs text-[var(--app-text-muted)] block">Avg. Skill Completion</span>
+                  <span className="text-xl font-bold text-[var(--app-text)]">
+                    {learning.average_completion_percentage ?? 0}%
+                  </span>
+                </div>
+              </div>
 
-                {c.incidents?.length > 0 && (
-                  <div className="text-xs space-y-1">
-                    <p className="font-semibold text-gray-700">{t("dashboard.admin.incidentSummary")}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {c.incidents.map((inc, idx) => (
-                        <span
-                          key={idx}
-                          className="rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-gray-700"
-                        >
-                          {inc.risk_level} ({inc.category || "safety"}) · {formatDateTime(inc.created_at)}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
+              <div className="pt-2 flex flex-wrap gap-2">
+                <Link
+                  to="/admin/safety"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                >
+                  Review Safety Cases <ArrowRight size={14} />
+                </Link>
+                <Link
+                  to="/admin/users"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--app-border)] px-3.5 py-2 text-xs font-semibold text-[var(--app-text)] hover:bg-[var(--app-surface-soft)]"
+                >
+                  Manage Users <ArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
 
-                {c.screening_outcomes?.length > 0 && (
-                  <div className="text-xs space-y-1">
-                    <p className="font-semibold text-gray-700">{t("dashboard.admin.screeningOutcomes")}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {c.screening_outcomes.map((out, idx) => (
-                        <span
-                          key={idx}
-                          className="rounded-lg border border-indigo-100 bg-indigo-50 px-2.5 py-1 text-indigo-800"
-                        >
-                          Tier: {out.tier}{out.acute ? " (acute)" : ""} · {formatDateTime(out.created_at)}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
+            <div className="dashboard-card p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-base font-bold text-[var(--app-text)]">Evaluation Quality Rates</h2>
+                  <p className="text-xs text-[var(--app-text-muted)]">
+                    Percentage alignment across reviewed interactions
+                  </p>
+                </div>
+                <MessageSquare size={18} className="text-indigo-600" />
+              </div>
 
-                {c.audit_history?.length > 0 && (
-                  <details className="text-xs text-gray-600">
-                    <summary className="cursor-pointer font-semibold text-gray-700">
-                      {t("dashboard.admin.auditHistory", { count: c.audit_history.length })}
-                    </summary>
-                    <ul className="mt-2 space-y-1 pl-4 list-disc">
-                      {c.audit_history.map((entry, idx) => (
-                        <li key={idx}>
-                          <strong>{entry.event}</strong> ({formatDateTime(entry.timestamp)}, actor: {entry.actor}) — {entry.details}
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-
-                {c.authorisation_status === "pending" && (
-                  <div className="pt-2 border-t border-gray-100 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
-                    <input
-                      type="text"
-                      value={notesByStudent[c.student_id] || ""}
-                      onChange={(e) =>
-                        setNotesByStudent((prev) => ({ ...prev, [c.student_id]: e.target.value }))
-                      }
-                      placeholder={t("dashboard.admin.notesPlaceholder")}
-                      disabled={!c.can_resolve || resolvingId === c.student_id}
-                      className="flex-1 rounded-xl border border-gray-200 px-3 py-2 text-sm text-gray-800 focus:border-indigo-400 focus:outline-none disabled:bg-gray-50"
-                    />
-                    <button
-                      type="button"
-                      disabled={!c.can_resolve || resolvingId === c.student_id}
-                      onClick={() => handleResolve(c.student_id)}
-                      className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-gray-300"
-                    >
-                      {resolvingId === c.student_id ? t("dashboard.admin.authorising") : t("dashboard.admin.authoriseRestore")}
-                    </button>
-                  </div>
-                )}
-                {c.authorisation_status === "pending" && blocker && (
-                  <p className="text-xs text-amber-700">{blocker}</p>
-                )}
-              </section>
-            );
-          })}
-        </div>
+              {evalChartData.length === 0 ? (
+                <div className="flex h-48 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--app-border)] p-4 text-center">
+                  <p className="text-sm font-medium text-[var(--app-text)]">No evaluations recorded yet</p>
+                  <p className="mt-1 text-xs text-[var(--app-text-muted)]">
+                    Evaluate student interactions in Learning Evaluations to populate quality metrics.
+                  </p>
+                  <Link
+                    to="/admin/evaluations"
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
+                  >
+                    Go to Learning Evaluations <ArrowRight size={13} />
+                  </Link>
+                </div>
+              ) : (
+                <div className="h-52 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={evalChartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
+                      <XAxis dataKey="metric" tick={{ fontSize: 12 }} />
+                      <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} unit="%" />
+                      <Tooltip formatter={(v) => [`${v}%`, "Rate"]} />
+                      <Bar dataKey="rate" fill="#4f46e5" radius={[8, 8, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              )}
+            </div>
+          </section>
+        </>
       )}
     </div>
   );

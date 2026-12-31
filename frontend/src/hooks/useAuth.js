@@ -31,7 +31,7 @@ export function useAuth() {
 
       startSession(student, access_token);
 
-      navigate("/chat");
+      navigate(student?.role === "admin" ? "/dashboard" : "/chat");
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {

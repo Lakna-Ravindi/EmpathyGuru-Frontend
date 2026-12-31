@@ -260,9 +260,13 @@ export default function Topbar() {
 
       {/* Action bar: Language · Content · Sound · Profile */}
       <div className="ml-auto flex items-center gap-2">
-        <LanguageSelector variant="topbar" />
-        <ContentMenu />
-        <SoundToggle />
+        {user?.role !== "admin" && (
+          <>
+            <LanguageSelector variant="topbar" />
+            <ContentMenu />
+            <SoundToggle />
+          </>
+        )}
         <ProfileMenu displayName={username ?? t("common.guest")} user={user} />
       </div>
     </div>

@@ -9,14 +9,21 @@ import {
   ChevronLeft,
   ChevronRight,
   LayoutDashboardIcon,
+  Users,
+  ShieldAlert,
+  ClipboardCheck,
+  UserCog,
+  LogOut,
 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import landing from "../../assets/images/landing.webp";
 import { useSettingsStore } from "../../store/settingsStore";
+import { useAuthStore } from "../../store/authStore";
+import { useAuth } from "../../hooks/useAuth";
 import { getThemeConfig } from "../../theme/themeConfig";
 
-const navItems = [
+const studentNavItems = [
   { key: "nav.dashboard", icon: LayoutDashboardIcon, path: "/dashboard" },
   { key: "nav.empathyChat", icon: Sparkles, path: "/chat" },
   { key: "nav.skillProgress", icon: BookOpen, path: "/content" },
@@ -25,14 +32,26 @@ const navItems = [
   { key: "nav.settings", icon: Settings, path: "/settings" },
 ];
 
+const adminNavItems = [
+  { key: "nav.dashboard", label: "Dashboard", icon: LayoutDashboardIcon, path: "/dashboard" },
+  { key: "nav.adminUsers", label: "User Management", icon: Users, path: "/admin/users" },
+  { key: "nav.adminSafety", label: "Safety Cases", icon: ShieldAlert, path: "/admin/safety" },
+  { key: "nav.adminEvaluations", label: "Learning Evaluations", icon: ClipboardCheck, path: "/admin/evaluations" },
+  { key: "nav.adminManagement", label: "Admin Management", icon: UserCog, path: "/admin/admins" },
+];
+
 export default function Sidebar() {
   const { t } = useTranslation();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const user = useAuthStore((state) => state.user);
+  const { logout } = useAuth();
   const theme = useSettingsStore((state) => state.theme);
   const themeConfig = getThemeConfig(theme);
+  const isAdmin = user?.role === "admin";
+  const navItems = isAdmin ? adminNavItems : studentNavItems;
 
-  const links = navItems.map(({ key, icon: Icon, path }) => (
+  const links = navItems.map(({ key, label, icon: Icon, path }) => (
     <NavLink
       key={path}
       to={path}
@@ -46,7 +65,11 @@ export default function Sidebar() {
       }
     >
       <Icon size={20} className="app-sidebar__icon flex-shrink-0" />
-      {!collapsed && <span className="app-sidebar__label text-sm font-medium">{t(key)}</span>}
+      {!collapsed && (
+        <span className="app-sidebar__label text-sm font-medium">
+          {label ? t(key, { defaultValue: label }) : t(key)}
+        </span>
+      )}
     </NavLink>
   ));
 
@@ -90,6 +113,23 @@ export default function Sidebar() {
         {/* Nav Links*/}
         <nav className="app-sidebar__nav px-2 py-4 space-y-1">
           {links}
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                logout();
+              }}
+              className="app-sidebar__link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 text-left cursor-pointer"
+            >
+              <LogOut size={20} className="app-sidebar__icon flex-shrink-0" />
+              {!collapsed && (
+                <span className="app-sidebar__label text-sm font-medium">
+                  {t("nav.logout", { defaultValue: "Logout" })}
+                </span>
+              )}
+            </button>
+          )}
         </nav>
 
         {/* Spacer pushes the collapse button down without growing the nav itself */}
