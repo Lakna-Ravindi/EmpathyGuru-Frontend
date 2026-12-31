@@ -44,8 +44,7 @@ export async function sendGeneralEmpathyMessage(message, history = [], conversat
       history,
       conversation_id: conversationId || "default",
       request_id: requestId,
-    },
-    { skipAuthRedirect: true }
+    }
   );
 
   return parseGeneralEmpathyResponse(data);
@@ -90,8 +89,7 @@ export async function getLearningRecommendations(history = [], conversationId = 
       history,
       conversation_id: conversationId || "default",
       request_id: requestId,
-    },
-    { skipAuthRedirect: true }
+    }
   );
 
   return parseRecommendationResponse(data);

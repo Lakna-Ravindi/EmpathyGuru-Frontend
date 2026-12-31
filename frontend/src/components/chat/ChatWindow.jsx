@@ -2,7 +2,6 @@
 import { useEffect, useRef } from "react";
 import ChatMessage from "./ChatMessage";
 import RabbitThinking from "./RabbitThinking";
-import SuggestedQuestions from "./SuggestedQuestions";
 
 export default function ChatWindow({
   messages,
@@ -11,7 +10,6 @@ export default function ChatWindow({
   onOpenActivity,
   selectedAnswers,
   startedActivityIds,
-  suggestedQuestions,
   onSuggestedQuestionSelect,
 }) {
   const scrollContainerRef = useRef(null);
@@ -24,7 +22,7 @@ export default function ChatWindow({
         behavior: "smooth",
       });
     }
-  }, [messages, isLoading, suggestedQuestions]);
+  }, [messages, isLoading]);
 
   return (
     <div
@@ -54,12 +52,6 @@ export default function ChatWindow({
           <RabbitThinking />
         </div>
       )}
-
-      <SuggestedQuestions
-        questions={suggestedQuestions}
-        isLoading={isLoading}
-        onSelect={onSuggestedQuestionSelect}
-      />
 
     </div>
   );

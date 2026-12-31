@@ -2,14 +2,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useAuthStore } from "../../store/authStore";
+import { startSession } from "../../utils/authSession";
 import { ModalShell, primaryBtn } from "./TestParts";
 import SystemGuideModal from "./SystemGuideModal";
 
 export default function RegistrationResultModal({ result }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const setAuth = useAuthStore((s) => s.setAuth);
   const [showGuide, setShowGuide] = useState(false);
 
   const tier = result?.tier === "amber" ? "amber" : "green";
@@ -18,8 +17,7 @@ export default function RegistrationResultModal({ result }) {
 
   const enterApp = () => {
     if (result?.access_token) {
-      localStorage.setItem("token", result.access_token);
-      setAuth(result.student, result.access_token);
+      startSession(result.student, result.access_token);
       navigate("/chat", { replace: true });
     } else {
       navigate("/login", { replace: true });

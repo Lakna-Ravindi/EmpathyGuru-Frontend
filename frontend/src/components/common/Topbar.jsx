@@ -3,6 +3,7 @@ import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useAuth } from "../../hooks/useAuth";
 import { useAuthStore } from "../../store/authStore";
 import { useSettingsStore } from "../../store/settingsStore";
 import { getThemeConfig } from "../../theme/themeConfig";
@@ -61,6 +62,8 @@ function ContentMenu() {
         onClick={() => setOpen((o) => !o)}
         title={t("topbar.content")}
         aria-label={t("topbar.content")}
+        aria-expanded={open}
+        aria-haspopup="menu"
         className={`app-topbar__action flex items-center justify-center w-9 h-9 rounded-xl transition-all ${
           open
             ? "bg-[var(--app-accent-subtle)] text-[var(--app-accent)]"
@@ -82,9 +85,18 @@ function ContentMenu() {
           </div>
           <ul className="max-h-64 overflow-y-auto divide-y divide-[var(--app-border-subtle)]">
             {skills.map((skill) => (
-              <li key={skill.skill_id} className="px-4 py-2.5 transition-colors cursor-pointer">
-                <p className="text-sm font-medium">{skill.title}</p>
-                <p className="text-xs text-[var(--app-text-muted)] truncate">{skill.description || skill.summary}</p>
+              <li key={skill.skill_id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    navigate(`/content?skill=${encodeURIComponent(skill.skill_id)}`);
+                  }}
+                  className="w-full text-left px-4 py-2.5 transition-colors hover:bg-[var(--app-accent-subtle)] cursor-pointer"
+                >
+                  <p className="text-sm font-medium">{skill.title}</p>
+                  <p className="text-xs text-[var(--app-text-muted)] truncate">{skill.description || skill.summary}</p>
+                </button>
               </li>
             ))}
           </ul>
@@ -160,8 +172,7 @@ function ProfileMenu({ displayName, user }) {
   const buttonRef = useRef(null);
   const menuRef = useRef(null);
   useOnClickOutside([buttonRef, menuRef], () => setOpen(false));
-  const navigate = useNavigate();
-  const { clearAuth } = useAuthStore();
+  const { logout } = useAuth();
 
   useLayoutEffect(() => {
     if (open && buttonRef.current) {
@@ -172,8 +183,7 @@ function ProfileMenu({ displayName, user }) {
 
   const handleLogout = () => {
     setOpen(false);
-    clearAuth();
-    navigate("/");
+    logout();
   };
 
   return (
@@ -182,6 +192,9 @@ function ProfileMenu({ displayName, user }) {
         ref={buttonRef}
         onClick={() => setOpen((o) => !o)}
         title={displayName}
+        aria-label={displayName || t("topbar.editProfile")}
+        aria-expanded={open}
+        aria-haspopup="menu"
         className={`app-topbar__action flex items-center justify-center w-9 h-9 rounded-full transition-all ${
           open ? "ring-2 ring-[var(--app-accent)]" : ""
         }`}
@@ -247,9 +260,13 @@ export default function Topbar() {
 
       {/* Action bar: Language · Content · Sound · Profile */}
       <div className="ml-auto flex items-center gap-2">
-        <LanguageSelector variant="topbar" />
-        <ContentMenu />
-        <SoundToggle />
+        {user?.role !== "admin" && (
+          <>
+            <LanguageSelector variant="topbar" />
+            <ContentMenu />
+            <SoundToggle />
+          </>
+        )}
         <ProfileMenu displayName={username ?? t("common.guest")} user={user} />
       </div>
     </div>

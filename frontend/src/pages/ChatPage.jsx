@@ -56,7 +56,6 @@ import ActivityPopupModal from "../components/chat/ActivityPopupModal";
 import SafetyGate from "../components/chat/SafetyGate";
 import { isActivityDataComplete, isPersonalPractice, resolveContentActivityFromSkill, resolveModalActivity } from "../utils/embeddedActivityMeta";
 import { getSafetyGateMode, isSafetyBlocked } from "../utils/safetyStatus";
-import { normalizeSuggestedQuestions } from "../utils/suggestedQuestions";
 
 // Backend returns the student's full name at user.name (e.g. "Jane Doe").
 // This pulls just the first token for the greeting store, falling back
@@ -191,7 +190,7 @@ function ChatInputArea({ onSend, isLoading, disabled, answerStyle, onAnswerStyle
             type="button"
             onClick={toggleRecording}
             disabled={composerDisabled}
-            className={`chat-input-row__mic inline-flex items-center justify-center w-7 h-7 rounded-lg transition-colors ${
+            className={`chat-input-row__mic inline-flex items-center justify-center w-10 h-10 sm:w-8 sm:h-8 rounded-lg transition-colors ${
               isRecording
                 ? "chat-input-row__mic--recording text-red-600 bg-red-50 hover:bg-red-100 ring-2 ring-red-400/50 animate-pulse"
                 : "text-gray-500 hover:text-indigo-600 hover:bg-white/50"
@@ -200,7 +199,7 @@ function ChatInputArea({ onSend, isLoading, disabled, answerStyle, onAnswerStyle
             aria-pressed={isRecording}
             title={isRecording ? "Stop recording" : "Use microphone"}
           >
-            <Mic size={14} />
+            <Mic size={15} />
           </button>
           <button
             type="button"
@@ -208,13 +207,13 @@ function ChatInputArea({ onSend, isLoading, disabled, answerStyle, onAnswerStyle
             disabled={!text.trim() || composerDisabled}
             aria-label="Send message"
             title="Send message"
-            className={`chat-input-row__send inline-flex items-center justify-center w-7 h-7 rounded-lg transition-all ${
+            className={`chat-input-row__send inline-flex items-center justify-center w-10 h-10 sm:w-8 sm:h-8 rounded-lg transition-all ${
               text.trim() && !composerDisabled
                 ? "bg-gradient-to-r from-indigo-500 to-indigo-600 text-white hover:from-indigo-600 hover:to-indigo-700 shadow-xs active:scale-95 cursor-pointer"
                 : "bg-gray-200/50 text-gray-400 cursor-not-allowed"
             }`}
           >
-            <Send size={13} className="translate-x-px" />
+            <Send size={14} className="translate-x-px" />
           </button>
         </div>
       </div>
@@ -237,7 +236,6 @@ export default function ChatPage() {
   const { t } = useTranslation();
   const [headerExpanded, setHeaderExpanded] = useState(true);
   const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [suggestedQuestions, setSuggestedQuestions] = useState([]);
   const [safetyStatus, setSafetyStatus] = useState(null);
   const [screeningLoading, setScreeningLoading] = useState(false);
   const [screeningError, setScreeningError] = useState("");
@@ -415,7 +413,6 @@ export default function ChatPage() {
           data.conversation?.answer_style || null,
         );
         setSelectedAnswers({});
-        setSuggestedQuestions([]);
         recommendationKeys.current.clear();
       })
       .catch((err) => {
@@ -428,7 +425,6 @@ export default function ChatPage() {
   const handleNewChat = () => {
     const nextConvId = startNewChat(firstName || "there");
     setSelectedAnswers({});
-    setSuggestedQuestions([]);
     setStartedActivityIds(new Set());
     recommendationKeys.current.clear();
     recommendedItemIdsRef.current.clear();
@@ -747,7 +743,6 @@ export default function ChatPage() {
 
     requestInFlight.current = true;
     setLoading(true);
-    setSuggestedQuestions([]);
 
     try {
       const recommendation = await getNextObjective(sourceMessage);
@@ -784,7 +779,6 @@ export default function ChatPage() {
             }
             : {}),
         });
-        setSuggestedQuestions([]);
         return;
       }
       // Show an "Up Next" preview card instead of starting the next objective
@@ -861,7 +855,6 @@ export default function ChatPage() {
     }
 
     requestInFlight.current = true;
-    setSuggestedQuestions([]);
     const isQuickCheckSubmission = assessmentSubmissionType === "quick_check";
     if (assessmentSource && isQuickCheckSubmission) {
       setSelectedAnswers((prev) => ({ ...prev, [assessmentSource.id]: question }));
@@ -922,7 +915,6 @@ export default function ChatPage() {
           validateNextObjectiveResponse(res, idOf(expectedObjective));
         } catch (error) {
           console.error("[chatbot-next-objective] guidance generation failed", error);
-          setSuggestedQuestions([]);
           addMessage({
             id: createId(),
             role: "assistant",
@@ -933,7 +925,6 @@ export default function ChatPage() {
           return res;
         }
       }
-      setSuggestedQuestions(normalizeSuggestedQuestions(res.suggested_questions));
       if (personalPracticeContext?.phase === "reflection_assess") {
         return res;
       }
@@ -959,7 +950,6 @@ export default function ChatPage() {
       }
       return res;
     } catch (err) {
-      setSuggestedQuestions([]);
       const isUnauth = err?.response?.status === 401;
       const status = err?.response?.status;
       if (status === 423) {
@@ -1208,7 +1198,6 @@ export default function ChatPage() {
       markMessageHandled(sourceMessage.id);
       setSelectedAnswers((prev) => ({ ...prev, [sourceMessage.id]: text }));
     }
-    setSuggestedQuestions([]);
     if (!isActivitySubmission) addUserMessage(text);
 
     const skillId = sourceMessage.skill?.id || sourceMessage.skill?.skill_id || sourceMessage.skill?.chapter_id;
@@ -2385,7 +2374,6 @@ export default function ChatPage() {
             onOpenActivity={openActivityModal}
             selectedAnswers={selectedAnswers}
             startedActivityIds={startedActivityIds}
-            suggestedQuestions={suggestedQuestions}
             onSuggestedQuestionSelect={(question) => handleSend(question)}
           />
         </div>

@@ -108,11 +108,11 @@ test("React-based activities, videos, reflections, and quizzes build /activity-p
   }
 });
 
-test("saveActivityPreviewSnapshot and loadActivityPreviewSnapshot round-trip via localStorage", () => {
+test("saveActivityPreviewSnapshot and loadActivityPreviewSnapshot round-trip via sessionStorage", () => {
   const store = new Map();
   const originalWindow = globalThis.window;
   globalThis.window = {
-    localStorage: {
+    sessionStorage: {
       setItem: (k, v) => store.set(k, v),
       getItem: (k) => (store.has(k) ? store.get(k) : null),
     },

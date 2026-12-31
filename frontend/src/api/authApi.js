@@ -76,7 +76,8 @@ export const updateProfile = async (payload) => {
 // Logout
 export const logoutUser = async () => {
   try {
-    await api.post(ENDPOINTS.LOGOUT, {}, { skipAuthRedirect: true });
+    // The timeout keeps a slow server from blocking the local logout.
+    await api.post(ENDPOINTS.LOGOUT, {}, { skipAuthRedirect: true, timeout: 5000 });
   } catch {
     // Local logout (clearing tokens and state) always proceeds even if the
     // network request fails or the token was already expired.

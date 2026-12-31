@@ -3,12 +3,15 @@ import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
+import LearningReminderBubble from "./LearningReminderBubble";
 import { useSettingsStore } from "../../store/settingsStore";
+import { useAuthStore } from "../../store/authStore";
 import { getThemeConfig } from "../../theme/themeConfig";
 import { ambientSoundManager } from "../../theme/ambientSoundManager";
 import "./appTheme.css";
 
 export default function Layout() {
+  const user = useAuthStore((state) => state.user);
   const colorMode = useSettingsStore((state) => state.colorMode);
   const theme = useSettingsStore((state) => state.theme);
   const isMuted = useSettingsStore((state) => state.isMuted);
@@ -51,6 +54,7 @@ export default function Layout() {
         >
           <Outlet />
         </main>
+        {user?.role !== "admin" && <LearningReminderBubble />}
       </div>
     </div>
   );

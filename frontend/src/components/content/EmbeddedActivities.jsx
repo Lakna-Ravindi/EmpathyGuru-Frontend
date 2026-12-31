@@ -81,9 +81,18 @@ export function SensationActivity({ activity, completed, completing, onComplete 
           <div
             className={`sensation-drop-zone ${draggedSensation ? "is-ready" : ""}`}
             key={category}
+            role="button"
+            tabIndex={draggedSensation && !completed ? 0 : -1}
+            aria-label={draggedSensation ? `Place ${draggedSensation} into ${category}` : `${category} category`}
             onDragOver={(event) => event.preventDefault()}
             onDrop={(event) => handleDrop(event, category)}
             onClick={() => draggedSensation && !completed && placeSensation(draggedSensation, category)}
+            onKeyDown={(event) => {
+              if ((event.key === "Enter" || event.key === " ") && draggedSensation && !completed) {
+                event.preventDefault();
+                placeSensation(draggedSensation, category);
+              }
+            }}
           >
             <h5>{category}</h5>
             <div className="sensation-drop-zone__items">

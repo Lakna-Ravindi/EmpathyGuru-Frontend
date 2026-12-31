@@ -150,7 +150,15 @@ function SkillList({ skills, progressBySkill, onSelect }) {
         <span className="skill-card__body">
           <span className="skill-card__title">{titleOf(skill)}</span>
           <span className="skill-card__description">{descriptionOf(skill)}</span>
-          <div className="progress-bar" style={{ marginTop: "8px" }} aria-label={t("common.percentCompleteLower", { percent: progress })}>
+          <div
+            className="progress-bar"
+            style={{ marginTop: "8px" }}
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={t("common.percentCompleteLower", { percent: progress })}
+          >
             <span style={{ width: `${progress}%` }} />
           </div>
           <span className="skill-card__footer">
@@ -172,15 +180,21 @@ function ChatbotLink({ skillId }) {
   </Link>;
 }
 
-function BackToSkillsButton({ onClick }) {
+function BackToSkillsButton({ onClick, skillTitle }) {
   const { t } = useTranslation();
   return (
-    <div className="content-back-bar">
+    <nav className="content-back-bar" aria-label="Breadcrumb">
       <button type="button" className="content-back" onClick={onClick} aria-label={t("content.backToSkills")}>
         <ArrowLeft size={16} strokeWidth={2.25} aria-hidden="true" />
         <span>{t("content.backToSkills")}</span>
       </button>
-    </div>
+      {skillTitle && (
+        <span className="content-breadcrumb__trail" aria-current="page">
+          <ChevronRight size={14} aria-hidden="true" />
+          <span>{skillTitle}</span>
+        </span>
+      )}
+    </nav>
   );
 }
 
@@ -317,7 +331,14 @@ function Skill8Detail({ detail, progress, justCompletedVideoId, onComplete, onOp
             <span>Progress</span>
             <strong>{Math.round(skillProgress)}%</strong>
           </div>
-          <div className="progress-bar">
+          <div
+            className="progress-bar"
+            role="progressbar"
+            aria-valuenow={Math.round(skillProgress)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`Skill progress ${Math.round(skillProgress)}%`}
+          >
             <span style={{ width: `${skillProgress}%` }} />
           </div>
         </div>
@@ -382,15 +403,43 @@ function Skill8Detail({ detail, progress, justCompletedVideoId, onComplete, onOp
               onPlay={() => ambientSoundManager.suspendForVideo(introVideoSourceId)}
               onEnded={() => ambientSoundManager.resumeAfterVideo(introVideoSourceId)}
             >
+              {Array.isArray(introVideo.captions) && introVideo.captions.map((track, tIdx) => (
+                <track
+                  key={track.src || tIdx}
+                  kind={track.kind || "captions"}
+                  src={track.src}
+                  srcLang={track.srcLang || track.lang || "en"}
+                  label={track.label || "Captions"}
+                  default={Boolean(track.default || tIdx === 0)}
+                />
+              ))}
               Your browser does not support the video tag.
             </video>
+            {typeof introVideo.transcript === "string" && introVideo.transcript.trim() && (
+              <details className="mt-2 rounded-lg border border-gray-200 bg-white/80 p-3 text-sm text-gray-700">
+                <summary className="cursor-pointer font-semibold text-gray-900">Video Transcript</summary>
+                <p className="mt-2 whitespace-pre-line leading-6">{introVideo.transcript}</p>
+              </details>
+            )}
           </div>
         </section>
       )}
 
-      {objectives.map((objective, idx) => {
+      {(() => {
+        const firstIncompleteObjectiveIndex = objectives.findIndex((obj) => {
+          const id = idOf(obj);
+          return !id || !completedObjectiveIds.has(id);
+        });
+        return objectives.map((objective, idx) => {
         const objId = idOf(objective);
         const objDone = completedObjectiveIds.has(objId);
+        const isCurrentObjective = !objDone && idx === firstIncompleteObjectiveIndex;
+        const objStatusClass = objDone ? "is-complete" : isCurrentObjective ? "is-current" : "is-upcoming";
+        const objStatusLabel = objDone
+          ? `✓ ${t("common.completed")}`
+          : isCurrentObjective
+            ? `▶ Current`
+            : `○ Upcoming`;
         const learningContent = listOf(objective?.learning_content);
         const videos = isSkill01
           ? listOf(objective?.videos).filter((v) => Boolean(playableVideoUrlOf(v)))
@@ -431,8 +480,8 @@ function Skill8Detail({ detail, progress, justCompletedVideoId, onComplete, onOp
                 <span className="objective-card__index">{String(idx + 1).padStart(2, "0")}</span>
                 <h2 style={{ marginTop: "4px" }}>{objective?.objective_title || titleOf(objective)}</h2>
               </div>
-              <span className={`objective-card__status ${objDone ? "is-complete" : "is-pending"}`}>
-                {objDone ? `✓ ${t("common.completed")}` : `○ ${t("common.inProgress")}`}
+              <span className={`objective-card__status ${objStatusClass}`}>
+                {objStatusLabel}
               </span>
             </div>
 
@@ -455,7 +504,15 @@ function Skill8Detail({ detail, progress, justCompletedVideoId, onComplete, onOp
                   className="learning-item-card learning-item-card--clickable"
                   key={lcId || lcIdx}
                   style={{ marginBottom: "12px" }}
+                  role="button"
+                  tabIndex={lcId ? 0 : -1}
                   onClick={openLearningContent}
+                  onKeyDown={(event) => {
+                    if ((event.key === "Enter" || event.key === " ") && lcId) {
+                      event.preventDefault();
+                      openLearningContent();
+                    }
+                  }}
                 >
                   <div className="learning-item-card__top">
                     <span className="learning-item-card__type">Learning Content</span>
@@ -744,7 +801,8 @@ function Skill8Detail({ detail, progress, justCompletedVideoId, onComplete, onOp
             })()}
           </section>
         );
-      })}
+      });
+      })()}
 
       {/* Key Concepts & Skill Overview (hidden for all 8 skills) */}
       {false && (concepts.length > 0 || skillSummary || skillExamples.length > 0 || skillInstructions.length > 0 || skillResources.length > 0) && (
@@ -963,7 +1021,14 @@ function SkillDetail({ detail, progress, justCompletedVideoId, completingId, onC
             <span>Progress</span>
             <strong>{Math.round(skillProgress)}%</strong>
           </div>
-          <div className="progress-bar">
+          <div
+            className="progress-bar"
+            role="progressbar"
+            aria-valuenow={Math.round(skillProgress)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label={`Skill progress ${Math.round(skillProgress)}%`}
+          >
             <span style={{ width: `${skillProgress}%` }} />
           </div>
         </div>
@@ -1700,9 +1765,15 @@ const ContentPage = () => {
   const activeCompletedIds = new Set(activeProgress?.completed_item_ids || []);
   const modalIsCompleted = Boolean(modalState.activityId && activeCompletedIds.has(modalState.activityId));
 
-  if (selectedSkillId) return (
+  if (selectedSkillId) {
+    const activeSkillMeta = skills.find((s) => idOf(s) === selectedSkillId);
+    const activeSkillTitle = titleOf(detail?.skill || detail || activeSkillMeta);
+    return (
     <div className="content-page">
-      <BackToSkillsButton onClick={handleBackToSkills} />
+      <BackToSkillsButton
+        onClick={handleBackToSkills}
+        skillTitle={activeSkillTitle !== "Untitled learning item" ? activeSkillTitle : ""}
+      />
       {error && <p className="content-page__error">{error}</p>}
       {detailLoading ? (
         <p className="content-page__loading">Loading skill details...</p>
@@ -1736,7 +1807,8 @@ const ContentPage = () => {
         }}
       />
     </div>
-  );
+    );
+  }
 
   const completedCount = skills.filter((skill) => (progressBySkill[idOf(skill)]?.skill?.progress ?? progressBySkill[idOf(skill)]?.progress) === 100).length;
   const startedCount = skills.filter((skill) => (progressBySkill[idOf(skill)]?.completed_item_ids || []).length > 0).length;
@@ -1746,6 +1818,17 @@ const ContentPage = () => {
   const overallPercent = Math.round(Number(overallProgress?.overall_progress ?? computedAvgProgress) || 0);
   const completedItemsCount = overallProgress?.completed_items;
   const totalItemsCount = overallProgress?.total_learning_items ?? overallProgress?.total_items;
+  const continueSkill = skills.find((skill) => {
+    const pct = Number(progressBySkill[idOf(skill)]?.skill?.progress ?? progressBySkill[idOf(skill)]?.progress ?? 0) || 0;
+    return pct > 0 && pct < 100;
+  }) || skills.find((skill) => {
+    const pct = Number(progressBySkill[idOf(skill)]?.skill?.progress ?? progressBySkill[idOf(skill)]?.progress ?? 0) || 0;
+    return pct === 0;
+  });
+  const continueSkillId = continueSkill ? idOf(continueSkill) : "";
+  const continueSkillPct = continueSkill
+    ? Math.round(Number(progressBySkill[continueSkillId]?.skill?.progress ?? progressBySkill[continueSkillId]?.progress ?? 0) || 0)
+    : 0;
   return <div className="content-page">
       <header className="content-page__header">
         <p className="content-page__eyebrow">Your learning path</p>
@@ -1786,9 +1869,31 @@ const ContentPage = () => {
           )}
         </div>
 
-        <div className="progress-bar" style={{ marginTop: "14px", maxWidth: "480px" }} aria-label={`Overall progress ${overallPercent}%`}>
+        <div
+          className="progress-bar"
+          style={{ marginTop: "14px", maxWidth: "480px" }}
+          role="progressbar"
+          aria-valuenow={overallPercent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label={`Overall progress ${overallPercent}%`}
+        >
           <span style={{ width: `${overallPercent}%` }} />
         </div>
+
+        {!loading && continueSkill && (
+          <div style={{ marginTop: "16px" }}>
+            <button
+              type="button"
+              className="mini-button"
+              onClick={() => selectSkill(continueSkillId)}
+            >
+              {continueSkillPct > 0
+                ? `Continue Learning: ${titleOf(continueSkill)}`
+                : `Start Learning: ${titleOf(continueSkill)}`}
+            </button>
+          </div>
+        )}
       </header>
 
       <div className={`content-page__grid${loading ? ' content-page__grid--loading' : ''}`}>
